@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import type { Tables } from "@/types/supabase";
 import { createClient } from "@/lib/supabase/client";
 
@@ -20,7 +20,7 @@ export function ProjectManager({ userId, projects: initialProjects }: { userId: 
   const [inviteProjectId, setInviteProjectId] = useState(initialProjects[0]?.id ?? "");
   const [inviteRole, setInviteRole] = useState<"viewer" | "editor" | "collaborator">("viewer");
 
-  async function createProject(event: React.FormEvent<HTMLFormElement>) {
+  async function createProject(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setMessage("");
@@ -37,6 +37,7 @@ export function ProjectManager({ userId, projects: initialProjects }: { userId: 
     if (error) setMessage(error.message);
     else if (data) {
       setProjects((current) => [data, ...current]);
+      if (projects.length === 0) setInviteProjectId(data.id);
       setTitle("");
       setTagline("");
       setMessage("Project created as a private draft.");
@@ -44,7 +45,7 @@ export function ProjectManager({ userId, projects: initialProjects }: { userId: 
     setBusy(false);
   }
 
-  async function sendInvite(event: React.FormEvent<HTMLFormElement>) {
+  async function sendInvite(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!inviteProjectId || !inviteEmail.trim()) return;
     setBusy(true);
