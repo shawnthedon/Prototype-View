@@ -7,7 +7,8 @@ import { createClient } from "@/lib/supabase/client";
 type Project = Tables<"projects">;
 
 function slugify(value: string) {
-  return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const slug = value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return slug || `project-${crypto.randomUUID().slice(0, 8)}`;
 }
 
 export function ProjectManager({ userId, projects: initialProjects }: { userId: string; projects: Project[] }) {
