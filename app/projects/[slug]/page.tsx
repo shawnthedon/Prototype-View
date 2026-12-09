@@ -5,6 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 export const dynamic = "force-dynamic";
 
 type Block = Record<string, unknown>;
+function isBlock(value: unknown): value is Block {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 function asText(value: unknown) {
   return typeof value === "string" || typeof value === "number" ? String(value) : "";
 }
@@ -15,12 +18,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const { data: project } = await supabase.from("projects").select("*").eq("slug", slug).maybeSingle();
   if (!project) notFound();
 
-  const blocks = Array.isArray(project.blocks)
-    ? project.blocks.filter((value): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value))
-    : [];
-  const metrics = Array.isArray(project.metrics)
-    ? project.metrics.filter((value): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value))
-    : [];
+  const blocks: Block[] = Array.isArray(project.blocks) ? project.blocks.filter(isBlock) : [];
+  const metrics: Block[] = Array.isArray(project.metrics) ? project.metrics.filter(isBlock) : [];
   return <main className="shell">
     <header className="topbar"><Link href="/" className="brand">Prototype-View</Link><Link href="/">Back to projects</Link></header>
     <section className="hero" style={{ paddingBottom: 42 }}>
