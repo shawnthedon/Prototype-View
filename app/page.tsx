@@ -50,8 +50,8 @@ export default async function HomePage() {
         <div className="section-head"><h2>Selected projects</h2><span className="muted">{projects?.length ?? 0} published</span></div>
         {projects?.length ? <div className="grid">{projects.map((project) => (
           <article className="panel project-card" key={project.id}>
-            <div className="status">{project.status.toUpperCase()}</div>
-            <h3>{project.title}</h3>
+            <div className="status">{project.status?.toUpperCase() ?? "PROJECT"}</div>
+            <h3>{project.slug ? <Link href={`/projects/${project.slug}`}>{project.title}</Link> : project.title}</h3>
             {project.tagline && <p>{project.tagline}</p>}
             <p>{project.description ?? "Project details are being prepared."}</p>
             <div className="tag-row">{(project.stack_tags ?? []).slice(0, 3).map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
