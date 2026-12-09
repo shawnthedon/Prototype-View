@@ -23,7 +23,8 @@ A mobile-first spatial workstation and portfolio platform built with Next.js 16,
    npm run dev
    ```
 
-5. In Supabase Auth URL Configuration, set the Site URL to your local/deployed app URL and add `/auth/callback` to allowed redirect URLs. Enable GitHub OAuth only after its provider credentials are configured.
+5. In Supabase Auth URL Configuration, set the Site URL to your deployed app origin. Add full callback URLs to the redirect allow list, including `http://localhost:3000/auth/callback` and `https://prototype-view.vercel.app/auth/callback`.
+6. For GitHub OAuth, configure the GitHub OAuth application callback URL as `https://agfctmgrhdetzqdhknej.supabase.co/auth/v1/callback`, then enable the GitHub provider in Supabase Auth.
 6. Deploy the same two public environment variables in Vercel.
 
 ## Supabase
