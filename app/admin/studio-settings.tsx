@@ -34,7 +34,7 @@ export function StudioSettings({ config, taxonomies, canManage }: { config: Site
     setBusy(false);
   }
 
-  async function addTaxonomy(event: React.FormEvent<HTMLFormElement>) {
+  async function addTaxonomy(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const slug = label.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     if (!slug) return;
