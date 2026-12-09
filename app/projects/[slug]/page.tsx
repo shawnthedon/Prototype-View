@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import type { Json } from "@/types/supabase";
 
 export const dynamic = "force-dynamic";
 
-type Block = Record<string, unknown>;
-function isBlock(value: unknown): value is Block {
+type Block = { [key: string]: Json | undefined };
+function isBlock(value: Json): value is Block {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 function asText(value: unknown) {
