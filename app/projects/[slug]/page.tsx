@@ -15,8 +15,12 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const { data: project } = await supabase.from("projects").select("*").eq("slug", slug).maybeSingle();
   if (!project) notFound();
 
-  const blocks = Array.isArray(project.blocks) ? project.blocks as Block[] : [];
-  const metrics = Array.isArray(project.metrics) ? project.metrics as Block[] : [];
+  const blocks = Array.isArray(project.blocks)
+    ? project.blocks.filter((value): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value))
+    : [];
+  const metrics = Array.isArray(project.metrics)
+    ? project.metrics.filter((value): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value))
+    : [];
   return <main className="shell">
     <header className="topbar"><Link href="/" className="brand">Prototype-View</Link><Link href="/">Back to projects</Link></header>
     <section className="hero" style={{ paddingBottom: 42 }}>
