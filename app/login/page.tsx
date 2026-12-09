@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { LoginForm } from "./login-form";
 
 export default function LoginPage() {
@@ -7,7 +8,7 @@ export default function LoginPage() {
       <div className="eyebrow">Authentication</div>
       <h1>Sign in to your workspace.</h1>
       <p>Use a secure email link or your connected GitHub account.</p>
-      <LoginForm />
+      <Suspense fallback={<p className="muted">Loading sign-in…</p>}><LoginForm /></Suspense>
     </section>
   </main>;
 }
