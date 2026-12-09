@@ -16,6 +16,9 @@ export function ProjectManager({ userId, projects: initialProjects }: { userId: 
   const [tagline, setTagline] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteProjectId, setInviteProjectId] = useState(initialProjects[0]?.id ?? "");
+  const [inviteRole, setInviteRole] = useState<"viewer" | "editor" | "collaborator">("viewer");
 
   async function createProject(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,6 +41,24 @@ export function ProjectManager({ userId, projects: initialProjects }: { userId: 
       setTagline("");
       setMessage("Project created as a private draft.");
     }
+    setBusy(false);
+  }
+
+  async function sendInvite(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!inviteProjectId || !inviteEmail.trim()) return;
+    setBusy(true);
+    setMessage("");
+    const supabase = createClient();
+    const { error } = await supabase.from("project_invites").insert({
+      project_id: inviteProjectId,
+      inviter_id: userId,
+      invitee_email: inviteEmail.trim().toLowerCase(),
+      role: inviteRole,
+      status: "pending"
+    });
+    setMessage(error ? error.message : "Invitation created. The invitee can accept it after signing in with the invited email.");
+    if (!error) setInviteEmail("");
     setBusy(false);
   }
 
@@ -75,6 +96,20 @@ export function ProjectManager({ userId, projects: initialProjects }: { userId: 
         <button className="button" disabled={busy || !title.trim()}>{busy ? "Saving…" : "Create draft"}</button>
       </form>
       {message && <p className="muted" role="status">{message}</p>}
+    </div>
+    <div className="panel" style={{ marginTop: 18 }}>
+      <div className="section-head"><h2>Invite a collaborator</h2><span className="muted">Owner-only action</span></div>
+      <form className="form" onSubmit={sendInvite}>
+        <label className="field">Project<select required value={inviteProjectId} onChange={(event) => setInviteProjectId(event.target.value)}>
+          <option value="">Select a project</option>
+          {projects.map((project) => <option key={project.id} value={project.id}>{project.title}</option>)}
+        </select></label>
+        <label className="field">Invitee email<input required type="email" value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} placeholder="collaborator@example.com" /></label>
+        <label className="field">Project role<select value={inviteRole} onChange={(event) => setInviteRole(event.target.value as "viewer" | "editor" | "collaborator")}>
+          <option value="viewer">Viewer</option><option value="editor">Editor</option><option value="collaborator">Collaborator</option>
+        </select></label>
+        <button className="button" disabled={busy || !inviteProjectId}>{busy ? "Sending…" : "Create invitation"}</button>
+      </form>
     </div>
     <div className="section-head"><h2>Your projects</h2><span className="muted">{projects.length} total</span></div>
     <div className="grid">
