@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import type { Tables } from "@/types/supabase";
 import { createClient } from "@/lib/supabase/client";
 
@@ -20,7 +20,7 @@ export function StudioSettings({ config, taxonomies, canManage }: { config: Site
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function saveConfig(event: React.FormEvent<HTMLFormElement>) {
+  async function saveConfig(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     const supabase = createClient();
