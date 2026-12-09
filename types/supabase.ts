@@ -21,7 +21,7 @@ export type Database = {
           email: string
           full_name: string | null
           id: string
-          role: string | null
+          role: string
           updated_at: string | null
         }
         ComputedFields: never
@@ -31,7 +31,7 @@ export type Database = {
           email: string
           full_name?: string | null
           id: string
-          role?: string | null
+          role?: string
           updated_at?: string | null
         }
         Update: {
@@ -40,7 +40,7 @@ export type Database = {
           email?: string
           full_name?: string | null
           id?: string
-          role?: string | null
+          role?: string
           updated_at?: string | null
         }
         Relationships: []
@@ -48,7 +48,7 @@ export type Database = {
       project_invites: {
         Row: {
           created_at: string | null
-          expires_at: string | null
+          expires_at: string
           id: string
           invite_token: string | null
           invitee_email: string
@@ -60,7 +60,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string | null
-          expires_at?: string | null
+          expires_at?: string
           id?: string
           invite_token?: string | null
           invitee_email: string
@@ -71,7 +71,7 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
-          expires_at?: string | null
+          expires_at?: string
           id?: string
           invite_token?: string | null
           invitee_email?: string
