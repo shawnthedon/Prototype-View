@@ -1,20 +1,24 @@
-# Shawn — Interactive Developer Portfolio
+# Prototype-View — Interactive Developer Portfolio
 
-A responsive, dependency-free portfolio starter for showcasing software products, AI systems, mobile applications and prototypes.
+A responsive, static-first portfolio starter for presenting software products, AI systems, mobile applications, infrastructure work and prototypes across multiple GitHub accounts.
 
-## What's included
+## Current features
 
-- Responsive editorial landing page
-- Project cards with category filters and live search
-- Interactive project case-study modal
+- Responsive editorial homepage for desktop and mobile
+- Static project catalogue stored in `projects.json`
+- Searchable project cards and category filters
+- GitHub account filter for multiple connected profiles
+- Interactive project case-study dialogs
+- Public repository and verified live-demo links
 - Light/dark theme toggle
-- Capability, technology and development-approach sections
-- Contact and GitHub profile links
-- Static HTML/CSS/JavaScript — no build step or API keys required
+- Capabilities, technology and development-approach sections
+- No framework build step, database connection or API keys required
 
-## Featured examples
+## Initial catalogue
 
-The initial catalogue includes PocketStrike / Relay X Swarm, MMM, AlertMe, Prototype-View, Pick Your House NG and Holographic AI Assistant. Project statuses and descriptions are intentionally conservative: active work and prototypes are not presented as shipped products. Private repositories are not linked publicly.
+The first catalogue contains 16 project entries, including Relay X Swarm / PocketStrike, MMM, AlertMe, SmartView Pro, Pick Your House FCT, Prompt Improver, Octopussi, Holographic AI Assistant, Web3 Sentinel, AWS VPC Terraform, Awesome Agentic MCP Servers, PX27 AGTS, Prompt Factory, Multi-Meta-Matrix, EBFAA and Prototype-View.
+
+The current account snapshot includes `shawnthedon` and `ailawalsystems`. Descriptions are intentionally conservative. Entries needing more repository review are marked accordingly. Private repository URLs and identifiers are not published in the static catalogue.
 
 ## Publish with GitHub Pages
 
@@ -22,24 +26,32 @@ The initial catalogue includes PocketStrike / Relay X Swarm, MMM, AlertMe, Proto
 2. Open **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select branch **portfolio/interactive-v1** and folder **/(root)**.
-5. Save and wait for the Pages deployment to finish.
-6. The site will be available at **https://shawnthedon.github.io/Prototype-View/**.
+5. Save and wait for the Pages deployment workflow to complete.
+6. Expected address: **https://shawnthedon.github.io/Prototype-View/**.
 
-When the portfolio is ready to become the default version, merge the branch into main and change the Pages source branch to main / (root).
+Both `index.html` and `projects.json` must be at the repository root.
 
-## Important hosting note
+## Vercel
 
-This first public demo is static so it can run on GitHub Pages. The broader Prototype-View specification describes Next.js 16, Supabase Auth/SSR, PostgreSQL, invitation workflows and an Admin Studio, with Vercel as the deployment target. GitHub Pages cannot run Next.js server routes, Supabase SSR middleware or server actions. Keep the static showcase on Pages, or deploy the full dynamic application to Vercel when the backend features are ready.
+The repository is already linked to a Vercel project named `prototype-view`. Feature-branch commits create preview deployments. The existing production branch is left unchanged.
 
-## Customisation checklist
+## Multiple GitHub accounts
 
-- Replace the display name and headline if desired.
-- Add verified project screenshots, demo URLs and public repository links.
-- Confirm each project's status before changing its badge.
-- Add professional contact details and social profiles.
-- Add privacy-safe analytics only after the site is published.
-- Do not put Supabase service-role keys, GitHub tokens or other secrets in this static site.
+This static site does not call the GitHub API at runtime and does not store personal access tokens. Add accounts and selected repository records in `projects.json`. See [Portfolio Catalogue Maintenance](docs/PORTFOLIO-CATALOGUE.md).
+
+## Hosting architecture
+
+- **GitHub Pages:** public static showcase.
+- **Vercel:** preview deployments now; future dynamic application hosting.
+
+The full Prototype-View specification describes Next.js 16, Supabase Auth/SSR, PostgreSQL, project invitations, RLS, media storage and an Admin Studio. Those server-side features are not part of this static release. When implemented, deploy the dynamic application on Vercel separately; GitHub Pages cannot run Next.js server routes or Supabase SSR middleware.
+
+See [Deployment Guide](docs/DEPLOYMENT.md) for setup instructions.
 
 ## Local preview
 
-Open index.html directly in a browser, or serve the repository with any static web server. No package installation is required.
+Open `index.html` in a browser from a local static server. Keep `projects.json` beside it so the catalogue can load.
+
+## Safety
+
+Never commit Supabase service-role keys, GitHub tokens, passwords or other secrets. Link only public repositories from the public catalogue.
