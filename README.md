@@ -1,57 +1,99 @@
-# Prototype-View — Interactive Developer Portfolio
+# Shawn — Software Developer & AI Systems Builder
 
-A responsive, static-first portfolio starter for presenting software products, AI systems, mobile applications, infrastructure work and prototypes across multiple GitHub accounts.
+A mobile-first, interactive portfolio showcasing software products, AI systems, agent orchestration, fintech research, construction technology and developer tools.
 
-## Current features
+> **The work is the story:** ideas shaped into systems, interfaces and practical workflows — with project status and implementation boundaries stated honestly.
 
-- Responsive editorial homepage for desktop and mobile
-- Static project catalogue stored in `projects.json`
-- Searchable project cards and category filters
-- GitHub account filter for multiple connected profiles
-- Interactive project case-study dialogs
-- Public repository and verified live-demo links
-- Light/dark theme toggle
-- Capabilities, technology and development-approach sections
-- No framework build step, database connection or API keys required
+## ✦ Explore the portfolio
 
-## Initial catalogue
+- Search and filter **17 project records** across **two GitHub accounts**.
+- Open structured case studies covering the problem space, approach, architecture, differentiator and current evidence/status.
+- Explore a dedicated explanation of the agent-orchestration approach.
+- Filter by project category or GitHub account.
+- Switch between dark and light themes.
+- Open verified public repositories and the confirmed SmartView Pro live demo.
+- Use the responsive layout on phones, tablets and desktop.
 
-The first catalogue contains 17 project entries, including Relay X Swarm, PocketStrike (PSA), MMM, AlertMe, SmartView Pro, Pick Your House FCT, Prompt Improver, Octopussi, Holographic AI Assistant, Web3 Sentinel, AWS VPC Terraform, Awesome Agentic MCP Servers, PX27 AGTS, Prompt Factory, Multi-Meta-Matrix, EBFAA and Prototype-View.
+## 🐝 A distinctive focus: supervised agent orchestration
 
-The current account snapshot includes `shawnthedon` and `ailawalsystems`. Descriptions are intentionally conservative. Entries needing more repository review are marked accordingly. Private repository URLs and identifiers are not published in the static catalogue.
+The portfolio highlights a recurring engineering theme across Relay X Swarm, MMM, Octopussi, Prompt Improver and related work:
 
-## Publish with GitHub Pages
+1. **Intent** — capture the goal, constraints and expected output.
+2. **Plan** — decompose the work into roles, tasks and dependencies.
+3. **Delegate** — coordinate specialist agents and structured hand-offs.
+4. **Govern** — apply tool boundaries, execution limits, reviews and approval gates.
+5. **Synthesise** — combine evidence, preserve history and report outcomes.
 
-1. Open https://github.com/shawnthedon/Prototype-View
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **portfolio/interactive-v1** and folder **/(root)**.
-5. Save and wait for the Pages deployment workflow to complete.
-6. Expected address: **https://shawnthedon.github.io/Prototype-View/**.
+This is not presented as unrestricted autonomy. Projects distinguish working features, CI-verified paths, device-verification gaps, staged modules and design specifications.
 
-Both `index.html` and `projects.json` must be at the repository root.
+## 🧭 Project catalogue
 
-## Vercel
+The initial catalogue includes:
 
-The repository is already linked to a Vercel project named `prototype-view`. Feature-branch commits create preview deployments. The existing production branch is left unchanged.
+- Relay X Swarm
+- PocketStrike (PSA)
+- MMM — Mobile Development Suite
+- AlertMe
+- SmartView Pro
+- Pick Your House FCT
+- Prompt Improver
+- Octopussi
+- Holographic AI Assistant
+- Web3 Sentinel
+- AWS VPC Terraform
+- Awesome Agentic MCP Servers
+- PX27 AGTS
+- Prompt Factory
+- Multi-Meta-Matrix
+- EBFAA
+- Prototype-View
 
-## Multiple GitHub accounts
+The catalogue covers <code>shawnthedon</code> and <code>ailawalsystems</code>. Private source repositories are not linked publicly. Entries with incomplete evidence are explicitly marked for review rather than padded with invented features.
 
-This static site does not call the GitHub API at runtime and does not store personal access tokens. Add accounts and selected repository records in `projects.json`. See [Portfolio Catalogue Maintenance](docs/PORTFOLIO-CATALOGUE.md).
+## 🛠️ Implementation
 
-## Hosting architecture
+This release is static-first:
 
-- **GitHub Pages:** public static showcase.
-- **Vercel:** preview deployments now; future dynamic application hosting.
+- <code>index.html</code> — responsive interface, filters, orchestration showcase and accessible case-study dialog.
+- <code>projects.json</code> — project/account data and structured case-study content.
+- <code>assets/agent-orchestration.svg</code> — reusable orchestration diagram.
+- <code>docs/</code> — catalogue maintenance and deployment instructions.
 
-The full Prototype-View specification describes Next.js 16, Supabase Auth/SSR, PostgreSQL, project invitations, RLS, media storage and an Admin Studio. Those server-side features are not part of this static release. When implemented, deploy the dynamic application on Vercel separately; GitHub Pages cannot run Next.js server routes or Supabase SSR middleware.
+No framework build, runtime API, database connection, GitHub token or client-side secret is required.
 
-See [Deployment Guide](docs/DEPLOYMENT.md) for setup instructions.
+## 🚀 Publish with GitHub Pages
 
-## Local preview
+1. Open [Repository → Settings → Pages](https://github.com/shawnthedon/Prototype-View/settings/pages).
+2. Choose **Deploy from a branch**.
+3. Select <code>portfolio/interactive-v1</code> and <code>/(root)</code>.
+4. Save and wait for the Pages deployment workflow.
+5. Expected URL: [shawnthedon.github.io/Prototype-View](https://shawnthedon.github.io/Prototype-View/).
 
-Open `index.html` in a browser from a local static server. Keep `projects.json` beside it so the catalogue can load.
+Keep <code>index.html</code> and <code>projects.json</code> together at the repository root.
 
-## Safety
+## ▲ Vercel
 
-Never commit Supabase service-role keys, GitHub tokens, passwords or other secrets. Link only public repositories from the public catalogue.
+The existing Vercel project <code>prototype-view</code> is already linked to this repository. Feature-branch commits create preview deployments. The current production branch is not changed by this portfolio work.
+
+## 🧱 Future dynamic platform
+
+The separate Prototype-View database specification describes a future Next.js 16 + Supabase application with profiles, projects, collaboration invitations, taxonomies, media storage, row-level security and an Admin Studio.
+
+That is a **future architecture blueprint**, not functionality in this static release. GitHub Pages serves the static showcase; the future server-side application belongs on Vercel.
+
+## 🔐 Publication and privacy
+
+- Only link repositories verified as public and intended for public viewing.
+- Keep private repository URLs and identifiers out of <code>projects.json</code>.
+- Do not commit API keys, Supabase service-role keys, access tokens or passwords.
+- Set a demo link only after confirming that it is reachable and intended for public use.
+- Distinguish prototypes, active development, verified functionality and planned work.
+
+## 📚 Documentation
+
+- [Portfolio catalogue maintenance](docs/PORTFOLIO-CATALOGUE.md)
+- [GitHub Pages and Vercel deployment](docs/DEPLOYMENT.md)
+
+---
+
+Built by [@shawnthedon](https://github.com/shawnthedon) · Nigeria
