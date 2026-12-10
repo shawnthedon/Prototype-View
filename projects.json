@@ -1,0 +1,572 @@
+{
+  "accounts": [
+    {
+      "id": "shawnthedon",
+      "label": "Shawn — Primary GitHub",
+      "profile": "https://github.com/shawnthedon",
+      "repositoryCount": 21
+    },
+    {
+      "id": "ailawalsystems",
+      "label": "Ai-LawaL — Secondary GitHub",
+      "profile": "https://github.com/ailawalsystems",
+      "repositoryCount": 1
+    }
+  ],
+  "sourceNote": "Catalogue reviewed 2026-12-10 against the two connected GitHub account inventories, repository visibility and available READMEs. Private source URLs are withheld. Case-study notes distinguish documented design, working functionality, CI verification and device-verification gaps. Only the SmartView Pro demo is currently linked as a checked live preview.",
+  "projects": [
+    {
+      "id": "relay-x-swarm",
+      "title": "Relay X Swarm",
+      "subtitle": "Android-first AI workstation and supervised agent orchestration",
+      "description": "An Android-first AI workstation for configuring agents, coordinating multi-step swarm work and supervising execution from a phone. It brings cloud and on-device models together with MCP integrations, a real in-app browser, terminal, files, device workflows and operational telemetry.",
+      "status": "Active development",
+      "category": "ai mobile",
+      "accounts": [
+        "ailawalsystems"
+      ],
+      "stack": [
+        "Flutter",
+        "Dart",
+        "Android",
+        "MCP",
+        "GGUF",
+        "SQLite"
+      ],
+      "features": [
+        "Agent Studio and configurable agent capabilities",
+        "Multi-agent teams, task delegation and orchestration",
+        "Local GGUF inference alongside cloud model providers",
+        "Browser, terminal, files and phone-tool workflows",
+        "Operations visibility and supervised execution"
+      ],
+      "repoUrl": null,
+      "repoLabel": "Private repository — source link withheld",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "Mobile AI tools often stop at a single assistant conversation. Complex work needs decomposition, specialist roles, tool access, dependencies, hand-offs and a way for the user to inspect or interrupt execution.",
+        "approach": "Relay is designed around supervised work: a request can become a workflow blueprint, independent agents can work in parallel, dependent steps receive structured hand-offs, and review or approval checkpoints keep the user in control.",
+        "architecture": "Flutter and Dart app; Riverpod state management; GoRouter navigation; Drift / SQLite persistence; secure storage; Dio networking; MCP client; Android platform bridges; WebView browser; local GGUF inference.",
+        "standout": "A phone-centred orchestration workspace rather than a chat-only interface: Agent Studio, teams, DAG-style swarm workflows, bounded ReAct runs, browser and terminal tools, knowledge and memory, and recoverable checkpoints.",
+        "statusNote": "README status: chat, providers, agents, MCP and connectors are marked working; terminal sandbox is CI-verified. Termux/root/ADB and browser still require device verification; coding-agent HTTP/MCP paths are verified with test doubles; Vercel MCP remains blocked on OAuth approval."
+      }
+    },
+    {
+      "id": "mmm",
+      "title": "MMM — Mobile Development Suite",
+      "subtitle": "Mobile-first AI agent orchestration dashboard",
+      "description": "A self-hosted, mobile-first AI operations control plane. Its installable PWA and gateway bring agent profiles, teams, task boards, approvals, skills, model-provider configuration, audit events and operational governance into one interface.",
+      "status": "Active development · staged capabilities",
+      "category": "ai web",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Vite",
+        "TypeScript",
+        "Node.js",
+        "SQLite",
+        "MCP",
+        "PWA"
+      ],
+      "features": [
+        "Agent profiles, teams and swarm operations",
+        "Dependency-aware execution and resource allocation",
+        "Model provider catalogue and routing",
+        "OpenClaw skills and MCP integrations",
+        "Security, trust and governance controls"
+      ],
+      "repoUrl": null,
+      "repoLabel": "Private repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "Agent projects need more than a dashboard: they need identity, role separation, traceable actions, trustworthy data provenance and clear boundaries between configured features, demo data and live execution.",
+        "approach": "MMM combines a mobile-first PWA with a self-hosted gateway. Signed-in modules read gateway-backed records, display live/synced/stale provenance, and use server-authorized actions with role checks, approvals and audit trails.",
+        "architecture": "Vite PWA; Node.js gateway; SQLite in WAL mode; HTTP and WebSocket slices; session authentication with scrypt, HttpOnly cookies and CSRF protection; RBAC roles Owner, Admin, Operator, Reviewer and Observer.",
+        "standout": "A governance-first agent control plane with a Copilot, agent designer, teams and swarm plans, Kanban, skills, files, terminal, model ledger and a security/audit framework.",
+        "statusNote": "The README explicitly distinguishes implemented modules from staged runtime work: swarm plans are stored but not executed by a swarm runtime; the plugin catalogue has no MCP client installed; chat transcripts are gateway-backed but no model runtime answers yet; local AI is an experimental spike with no model bundled. The model gateway currently documents one real OpenAI-compatible adapter."
+      }
+    },
+    {
+      "id": "alertme",
+      "title": "AlertMe",
+      "subtitle": "Fintech UX, beneficiary workflows and controlled security research",
+      "description": "A banking-style PWA project exploring financial UX, client-side trust and security-awareness scenarios. The current product direction prioritises transfer-first workflows and beneficiary lookup, with demo data until the experience is cleared for production use.",
+      "status": "Research prototype · controlled demo",
+      "category": "fintech web",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "PWA",
+        "Radix UI"
+      ],
+      "features": [
+        "Banking-style account and beneficiary workflows",
+        "Transfer-first user experience",
+        "Controlled security and social-engineering research scenarios",
+        "Responsive progressive web application"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/AlertMeClient",
+      "repoLabel": "Public repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "Financial interfaces must make account identity, beneficiary details and transfer intent clear while helping users recognise the difference between trusted transaction data and convincing-looking interface states.",
+        "approach": "The project combines a mobile-first banking interface with controlled research scenarios. The current product direction puts beneficiary lookup and transfer-first interaction ahead of broader account features.",
+        "architecture": "Next.js 15, TypeScript, Tailwind/Radix UI and PWA patterns. The repository README also documents client-side persistence, service-worker/offline behaviour and a research-oriented API layer.",
+        "standout": "A portfolio example connecting practical banking UX with security awareness: the interface is treated as a controlled research environment, not a live financial institution or payment rail.",
+        "statusNote": "Use demo data only. The repository README describes red-team research scenarios; no real bank integration or production financial transaction capability is claimed here."
+      }
+    },
+    {
+      "id": "smartview",
+      "title": "SmartView Pro",
+      "subtitle": "Construction surveying, spatial measurement and SmartCoat estimation",
+      "description": "A construction-site intelligence product spanning a web prototype and a separate native Android foundation. The web experience is designed for field surveying, camera/GNSS-assisted capture, surface analysis, material estimation and reporting.",
+      "status": "Web prototype live · Android foundation",
+      "category": "mobile web",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Capacitor"
+      ],
+      "features": [
+        "Construction-site surveying workflows",
+        "Spatial measurement and surface analysis direction",
+        "Material estimation and project intelligence",
+        "Android foundation with clean architecture",
+        "Web prototype and mobile presentation"
+      ],
+      "repoUrl": null,
+      "repoLabel": "Private repositories",
+      "demoUrl": "https://smartview-prototype-webspp.vercel.app",
+      "caseStudy": {
+        "challenge": "Field teams need a dependable way to capture site conditions, measure surfaces, estimate materials and prepare reports even when connectivity is unreliable.",
+        "approach": "The web prototype combines a mobile-first survey console, camera and GNSS workflows, geometry tools, coating visualisation, material estimates and exportable reports. The Android repository establishes a clean architecture for later native surveying capabilities.",
+        "architecture": "Web: React 19, TypeScript, Vite, Tailwind CSS 4, Dexie / IndexedDB and PWA service-worker support. Android foundation: Kotlin, Jetpack Compose, Clean Architecture / MVVM, Coroutines and StateFlow.",
+        "standout": "A field-oriented workflow that connects measurements to coating quantities, supplier pricing and survey/quotation exports, with offline-first data storage.",
+        "statusNote": "The Android README labels its current milestone SV-001: application shell, navigation, in-memory repositories and subsystem contracts. Camera capture is reserved for SV-002 and ARCore/spatial tracking for SV-003+. The live web prototype is a separate implementation."
+      }
+    },
+    {
+      "id": "pick-your-house",
+      "title": "Pick Your House FCT",
+      "subtitle": "AI-assisted luxury property discovery for Abuja / FCT",
+      "description": "A real-estate venture concept using natural-language property discovery, intent extraction and specialist agent workflows to help translate buyer requirements into structured property searches and decision support.",
+      "status": "Active concept · agent-foundry phase",
+      "category": "ai web",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Next.js",
+        "NLP",
+        "Embeddings",
+        "Vector search",
+        "Agentic AI"
+      ],
+      "features": [
+        "Natural-language property query interpretation",
+        "Intent, location, budget and amenity extraction",
+        "Semantic property matching",
+        "Specialist agent workflow concept"
+      ],
+      "repoUrl": null,
+      "repoLabel": "Private repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "Property searches are often expressed in natural language and combine location, budget, property type, amenities and buyer intent. A useful discovery experience must turn that brief into structured, comparable requirements.",
+        "approach": "The documented concept uses an NLP pipeline for tokenisation, intent detection, semantic analysis and entity extraction, followed by specialist roles for recommendations, market analysis, valuation, document review, finance and customer support.",
+        "architecture": "The repository specification describes a Next.js-based application, OpenAI embeddings and vector similarity, a property data layer, agent/tool orchestration, contextual memory and role-based access.",
+        "standout": "A domain-specific multi-agent real-estate workflow rather than a generic listing search: property discovery, market context, price analysis, document review and financing support are separated into specialist roles.",
+        "statusNote": "The README roadmap marks NLP preprocessing and intent mapping as complete, agent-foundry work as active and broader semantic-search integration as a later phase. The architecture and performance claims are repository-described, not independently benchmarked."
+      }
+    },
+    {
+      "id": "prompt-improver",
+      "title": "Prompt Improver",
+      "subtitle": "Prompt engineering, agent orchestration and research workspace",
+      "description": "An AI prompt-engineering and research platform documented around prompt analysis, specialist-agent workflows, knowledge exploration, search, voice interaction and prompt/response audit trails.",
+      "status": "Private project · implementation review pending",
+      "category": "ai prototype",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "OpenAI",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Prompt engineering and improvement workflows",
+        "Multi-agent task delegation concept",
+        "Knowledge exploration and retrieval direction",
+        "Research-oriented interface"
+      ],
+      "repoUrl": null,
+      "repoLabel": "Private repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "Prompt development is difficult to repeat and evaluate when instructions, outputs, research context and agent hand-offs are scattered across separate tools.",
+        "approach": "The documented product direction groups prompt improvement, orchestration, knowledge exploration, prompt/response logs, AI-assisted search and voice controls into a research-centred workspace.",
+        "architecture": "The README describes Next.js 15.5, React 19, TypeScript, Tailwind CSS, Vercel AI SDK and OpenAI integration, with Context-based UI state and schema-validated inputs.",
+        "standout": "The combination of prompt reverse-engineering research, knowledge exploration and multi-agent delegation in one prompt engineering environment.",
+        "statusNote": "The source repository is private. This summary reflects its README specification; individual integrations and production readiness have not been independently verified."
+      }
+    },
+    {
+      "id": "octopussi",
+      "title": "Octopussi — AI Swarm Queen",
+      "subtitle": "Holographic agent command deck, voice interface and Connect SDK",
+      "description": "A holographic AI swarm command deck with a module rail for agent management, voice, vision, memory, gateway configuration and runtime diagnostics. Companion JavaScript/TypeScript and Python SDKs expose a shared HTTP API for connected applications.",
+      "status": "Active development · private source",
+      "category": "ai web",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Next.js 16",
+        "Tailwind CSS 4",
+        "anime.js",
+        "TypeScript",
+        "Python SDK"
+      ],
+      "features": [
+        "Holographic command-deck interface",
+        "Voice and message interaction experience",
+        "Live telemetry presentation",
+        "JavaScript/TypeScript Connect SDK",
+        "Python SDK and FastAPI starter"
+      ],
+      "repoUrl": null,
+      "repoLabel": "Private repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "An agent platform needs an expressive control surface without hiding its underlying capabilities, service state, model connectivity or integration boundaries.",
+        "approach": "Octopussi uses a single-screen HUD as the entry point to a modular application: agents and tools, voice and speech, vision capture, memory and knowledge ingestion, provider configuration and diagnostics.",
+        "architecture": "Next.js 16, Tailwind CSS 4 and anime.js 4; unified LLM gateway; HTTP API; JavaScript/TypeScript and Python SDKs; FastAPI starter; separate Python knowledge extraction worker.",
+        "standout": "A distinctive holographic interface backed by real subsystem routes, SDKs and an explicit full-duplex voice path, rather than a purely decorative assistant mock-up.",
+        "statusNote": "The README documents a private project and warns that several legacy API routes still need a shared authenticated session boundary before public exposure. Knowledge extraction is designed to run as an isolated, token-protected worker with outbound network controls."
+      }
+    },
+    {
+      "id": "holographic-assistant",
+      "title": "Holographic AI Assistant",
+      "subtitle": "NEXUS holographic console with live instrumentation and local AI",
+      "description": "An immersive holographic assistant console with a central projection stage, live telemetry rails, voice-channel interaction, provider-agnostic model routing and an on-device GGUF model bay.",
+      "status": "Prototype · public source",
+      "category": "ai prototype",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Web UI",
+        "anime.js",
+        "Canvas",
+        "JavaScript"
+      ],
+      "features": [
+        "Immersive holographic console concept",
+        "Interactive voice-channel visual states",
+        "Live instrumentation architecture",
+        "Reduced-motion accessibility handling"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/v0-holographic-ai-assistant",
+      "repoLabel": "Public repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "Assistant interfaces often represent system state with decorative indicators. NEXUS explores a console where instrumentation, voice activity and model availability are connected to observable runtime signals.",
+        "approach": "The interface pairs an animated hologram with a telemetry store, microphone analyser, health probes, model catalogue and local-model management. Reduced-motion preferences are honoured throughout.",
+        "architecture": "Next.js/React, anime.js 4, Canvas instrumentation, provider adapters for OpenAI-compatible APIs, Anthropic, Gemini and Cohere, plus @wllama/wllama for browser-side GGUF inference.",
+        "standout": "A local model bay with GGUF validation, resumable downloads and explicit load/unload states; a local inference failure does not silently fall back to a cloud model.",
+        "statusNote": "The repository README documents substantial application behaviour and test commands. Treat the project as an experimental assistant console, not a claim that every provider or local model will run on every device."
+      }
+    },
+    {
+      "id": "web3-sentinel",
+      "title": "Web3 Sentinel",
+      "subtitle": "Web3 AI security consultant concept",
+      "description": "A repository identified as a Web3 AI security consultant. A full technical case study is pending review of implementation and current capabilities.",
+      "status": "Details pending",
+      "category": "ai security",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "AI",
+        "Web3",
+        "Security"
+      ],
+      "features": [
+        "Web3 security consultant concept",
+        "Technical capabilities awaiting repository review"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/Web3_sentinel",
+      "repoLabel": "Public repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "Web3 users need accessible security guidance when evaluating unfamiliar protocols, wallets and smart-contract risks.",
+        "approach": "The repository currently identifies the project as a Web3 AI security consultant concept.",
+        "architecture": "Technical architecture and implementation details are not yet documented in the available README.",
+        "standout": "A security-focused AI concept in the wider portfolio.",
+        "statusNote": "Details pending. No specific audit, detection or remediation capability is claimed until the implementation is reviewed."
+      }
+    },
+    {
+      "id": "aws-vpc",
+      "title": "AWS VPC Terraform",
+      "subtitle": "Infrastructure as code and secure networking",
+      "description": "Terraform-based AWS networking work describing isolated public and private subnets, internet gateways and routing tables.",
+      "status": "Repository available",
+      "category": "cloud infrastructure",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Terraform",
+        "AWS",
+        "VPC",
+        "Networking"
+      ],
+      "features": [
+        "Custom Virtual Private Cloud",
+        "Public and private subnet separation",
+        "Internet gateway and route-table configuration"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/aws-vpc-terraform",
+      "repoLabel": "Public repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "Cloud workloads need deliberate network boundaries between public entry points and private application resources.",
+        "approach": "The repository describes a Terraform-based custom VPC with separated public and private subnets, an internet gateway and routing tables.",
+        "architecture": "Terraform infrastructure as code for AWS VPC networking.",
+        "standout": "Infrastructure configuration represented as reproducible code rather than manual console setup.",
+        "statusNote": "The available README is brief; subnet counts, security groups, NAT design and deployment verification are not claimed."
+      }
+    },
+    {
+      "id": "agentic-mcp",
+      "title": "Awesome Agentic MCP Servers",
+      "subtitle": "Spec-first registry for agentic Model Context Protocol servers",
+      "description": "A public repository positioned as a workflow-enhancement resource for agentic and Model Context Protocol tooling. Catalogue details are pending review.",
+      "status": "Details pending",
+      "category": "ai developer-tools",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "MCP",
+        "AI agents",
+        "Developer tools"
+      ],
+      "features": [
+        "Agentic MCP resource collection",
+        "Repository content awaiting detailed curation"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/Awesome-Agentic-MCP-Servers",
+      "repoLabel": "Public repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "Agent tools need consistent schemas, clear permissions, safe mutation rules and a way to request clarification or user consent instead of silently guessing.",
+        "approach": "The registry defines a spec-first process: an architect agent creates an approved server specification, a builder generates validated implementation code, and a dispatcher coordinates context and consent between the client and specialist servers.",
+        "architecture": "MCP server specifications; TypeScript/Python SDK implementation targets; STDIO or Streamable HTTP transport; JSON Schema validation; stateless per-request context.",
+        "standout": "Human-in-the-loop elicitation, dry-run defaults for external mutations and explicit security boundaries are treated as protocol requirements.",
+        "statusNote": "The README labels this a private registry and identifies some server families as alpha or internal. The repository itself is public, but the documentation describes the registry as intended for internal use."
+      }
+    },
+    {
+      "id": "px27",
+      "title": "PX27 AGTS",
+      "subtitle": "Universal phone-control protocol and companion-app architecture",
+      "description": "A cross-platform device-operation platform concept that lets authorised agents discover device capabilities and invoke structured commands through a policy-controlled interface.",
+      "status": "Architecture and implementation in progress",
+      "category": "ai prototype",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "AI agents"
+      ],
+      "features": [
+        "Agent tooling initiative",
+        "Implementation details pending review"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/px27_agts",
+      "repoLabel": "Public repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "Agent-driven device operations need a common protocol across platforms, explicit capability discovery, verifiable results and risk-based authorisation.",
+        "approach": "The documented design defines capability manifests, command/result/event schemas, device discovery, pairing, policy checks, audit events and native companion applications for Android and iOS.",
+        "architecture": "Language-neutral JSON schemas and TypeScript protocol package; Android Kotlin/Jetpack Compose companion; iOS Swift/SwiftUI companion; hybrid local-LAN and authenticated WebSocket connectivity.",
+        "standout": "A four-level risk model separates routine operations from sensitive, high-impact and critical actions, with approval tokens or explicit confirmation at higher levels.",
+        "statusNote": "The README is an architecture and implementation specification. Its listed native handlers and 15 capability domains must be verified against the progress tracker and device tests before being presented as fully shipped."
+      }
+    },
+    {
+      "id": "prompt-factory",
+      "title": "Prompt Factory",
+      "subtitle": "Prompt research base",
+      "description": "A public repository described as a prompt research base. The repository currently has no README content, so no feature claims are made.",
+      "status": "Repository created · details pending",
+      "category": "ai prototype",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Prompt engineering"
+      ],
+      "features": [
+        "Prompt research repository",
+        "Documentation and implementation details pending"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/Prompt_factory",
+      "repoLabel": "Public repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "Prompt research needs a structured home for experiments and reusable prompt assets.",
+        "approach": "The repository is currently described as a prompt research base.",
+        "architecture": "No substantive implementation or README detail is available.",
+        "standout": "A dedicated space for prompt research and future catalogue work.",
+        "statusNote": "Repository created; detailed purpose and implementation are pending review."
+      }
+    },
+    {
+      "id": "multi-meta-matrix",
+      "title": "Multi-Meta-Matrix",
+      "subtitle": "MMM Relay — related initiative",
+      "description": "A repository whose current README identifies it as 'MMM RELAY'. Its relationship to the separate MMM project needs confirmation before a fuller case study is published.",
+      "status": "Needs review",
+      "category": "ai prototype",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "AI",
+        "Relay"
+      ],
+      "features": [
+        "Related MMM / Relay initiative",
+        "Project scope needs owner confirmation"
+      ],
+      "repoUrl": null,
+      "repoLabel": "Private repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "The available repository documentation is too brief to establish a distinct product scope.",
+        "approach": "Its README currently identifies the project only as “MMM RELAY”.",
+        "architecture": "Not documented in the available README.",
+        "standout": "Potentially related to the MMM / Relay work, but kept separate until its relationship is confirmed.",
+        "statusNote": "Needs owner review. No separate feature set is claimed."
+      }
+    },
+    {
+      "id": "ebfaa",
+      "title": "EBFAA",
+      "subtitle": "Project in account inventory — details pending",
+      "description": "A repository identified in the connected GitHub account inventory. A readable project README was not available during this review, so its purpose, capabilities and implementation status are intentionally left unclaimed pending owner review.",
+      "status": "Details pending",
+      "category": "other",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [],
+      "features": [
+        "Repository identified in the GitHub account inventory",
+        "Project scope and implementation details require review"
+      ],
+      "repoUrl": null,
+      "repoLabel": "Visibility and documentation need verification",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "The repository has been identified in the connected account inventory, but its purpose is not documented in the available source.",
+        "approach": "Awaiting project description and implementation review.",
+        "architecture": "Not yet documented.",
+        "standout": "Included in the catalogue so the project inventory is complete without inventing capabilities.",
+        "statusNote": "Details pending owner review."
+      }
+    },
+    {
+      "id": "prototype-view",
+      "title": "Prototype-View",
+      "subtitle": "Portfolio and project showcase engine",
+      "description": "A portfolio platform specification and showcase foundation designed to organise project records, publish case studies, manage visibility, and support collaboration. The documented architecture includes Supabase identity, project invitations, taxonomies, global site configuration, media storage and row-level security.",
+      "status": "Active development",
+      "category": "web portfolio",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Next.js 16",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "RLS"
+      ],
+      "features": [
+        "Portfolio project records and composable case-study blocks",
+        "Project visibility, featured ordering and taxonomies",
+        "Profiles and project collaborator invitations",
+        "Global site configuration and showcase media storage",
+        "RLS policies and security-definer collaboration helpers"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/Prototype-View",
+      "repoLabel": "Public repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "A multi-project portfolio needs structured records, controlled visibility, reusable case-study content and a safe way to present work across more than one GitHub identity.",
+        "approach": "The current release is a static-first portfolio with searchable project records, account/category filters, project detail dialogs and dual-host deployment documentation. A separate database specification describes the future collaborative platform.",
+        "architecture": "Current showcase: HTML, CSS, JavaScript and projects.json. Future blueprint: Next.js 16, Supabase Auth/SSR, PostgreSQL, project invitations, taxonomies, site configuration, media storage and row-level security.",
+        "standout": "A clear separation between the working static showcase and the planned dynamic publishing/admin platform; no service-role credentials or private repository URLs are exposed in the public catalogue.",
+        "statusNote": "The Supabase database schema is a future architecture blueprint. Authentication, invitations, RLS-backed admin workflows and the Admin Studio are not part of this static portfolio release."
+      }
+    },
+    {
+      "id": "pocketstrike-psa",
+      "title": "PocketStrike (PSA)",
+      "subtitle": "Native Android AI agent and mobile LLM orchestration application",
+      "description": "A Kotlin and Jetpack Compose Android application combining multi-provider LLM access, an autonomous ReAct agent loop, device tools, MCP client integrations, persistent memory and scheduled background tasks.",
+      "status": "Repository available",
+      "category": "ai mobile",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Material 3",
+        "StateFlow",
+        "Coroutines",
+        "MCP"
+      ],
+      "features": [
+        "Autonomous ReAct agent execution with tool invocation",
+        "Local device telemetry and hardware tools",
+        "MCP client integrations for filesystem, GitHub, search and databases",
+        "Persistent cross-session memory core",
+        "Multi-provider cloud and local model support",
+        "Scheduled background triggers and monitoring"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/PocketStrikeTeam-A",
+      "repoLabel": "Public repository",
+      "demoUrl": null,
+      "caseStudy": {
+        "challenge": "Mobile users need access to multiple model providers and agent tool use without depending on a desktop workstation.",
+        "approach": "PocketStrike (PSA) is documented as a Kotlin/Jetpack Compose Android app with a ReAct agent loop, hardware tools, MCP client integrations, persistent memory and scheduled tasks.",
+        "architecture": "Kotlin 2.2+, Jetpack Compose / Material 3, MVVM, StateFlow, Coroutines and Android SDK 36 (minimum SDK 26).",
+        "standout": "A native Android direction combining device telemetry, model-provider choice, MCP integrations and persistent agent context.",
+        "statusNote": "This is a separate Kotlin repository from the Flutter-based Relay X Swarm project. The README documents its architecture and capabilities; release readiness should be judged from the repository's current build and test status."
+      }
+    }
+  ],
+  "lastReviewed": "2026-12-10",
+  "catalogueVersion": 2
+}
