@@ -1,28 +1,27 @@
 # Deployment: GitHub Pages and Vercel
 
-The same static portfolio can be served from GitHub Pages and Vercel. The current source branch is `portfolio/interactive-v1`; `main` has not been changed.
+The same static portfolio can be served from GitHub Pages and Vercel. The current source branch is <code>portfolio/interactive-v1</code>; <code>main</code> has not been changed.
 
 ## GitHub Pages
 
-1. Open the repository: https://github.com/shawnthedon/Prototype-View
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Select branch `portfolio/interactive-v1`.
-5. Select folder `/(root)`, then save.
-6. Open the **Actions** tab and wait for the Pages deployment workflow to succeed.
-7. Expected site URL: https://shawnthedon.github.io/Prototype-View/
+1. Open [Repository → Settings → Pages](https://github.com/shawnthedon/Prototype-View/settings/pages).
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Select branch <code>portfolio/interactive-v1</code>.
+4. Select folder <code>/(root)</code>, then save.
+5. Open the **Actions** tab and wait for the Pages deployment workflow to succeed.
+6. Expected site URL: https://shawnthedon.github.io/Prototype-View/
 
-The site requires both `index.html` and `projects.json` at the repository root. Keep them together.
+The site requires <code>index.html</code>, <code>projects.json</code> and the <code>assets/</code> directory at the repository root. Keep them together.
 
-When the portfolio is approved for the default branch, merge the feature branch into `main` and change the Pages source to `main` / `/(root)`.
+When the portfolio is approved for the default branch, merge the feature branch into <code>main</code> and change the Pages source to <code>main</code> / <code>/(root)</code>.
 
 ## Vercel
 
-A Vercel project named `prototype-view` is already linked to this GitHub repository in the connected Vercel team.
+A Vercel project named <code>prototype-view</code> is already linked to this GitHub repository.
 
 - Feature-branch pushes create preview deployments.
-- The production branch remains the existing Vercel production branch; do not change it just to publish this preview.
-- Latest preview deployment can be checked in the Vercel project dashboard.
+- The production branch remains the existing Vercel production branch; do not change it to publish this preview.
+- Check the latest preview deployment after each substantial update.
 - No framework build is required for this plain HTML/CSS/JavaScript site. Keep the root directory at the repository root and do not add a framework build command.
 
 ## What each host does
@@ -36,9 +35,10 @@ The static site does not require Supabase credentials. The documented Next.js 16
 
 ## Safe publishing checklist
 
-- Verify `projects.json` parses as JSON.
-- Confirm every `repoUrl` is intentionally public.
-- Confirm every `demoUrl` is still reachable.
+- Verify <code>projects.json</code> parses as JSON.
+- Confirm every <code>repoUrl</code> is intentionally public.
+- Confirm every <code>demoUrl</code> is reachable and approved for public viewing.
 - Keep API keys and private tokens out of the static repository.
-- Test mobile layout, search, category filters, account filter and project detail dialogs.
-- Do not merge into `main` until the content and public links are approved.
+- Test mobile layout, search, category filters, account filter, project detail dialogs and keyboard navigation.
+- Check reduced-motion behaviour and text contrast.
+- Do not merge into <code>main</code> until the content and public links are approved.
