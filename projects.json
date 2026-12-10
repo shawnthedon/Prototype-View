@@ -44,7 +44,8 @@
       "repoUrl": "https://github.com/shawnthedon/PocketStrikeTeam-A",
       "privateRepos": [
         "shawnthedon/PocketStrike-A",
-        "ailawalsystems/Relay-x-swarm-0.1"
+        "ailawalsystems/Relay-x-swarm-0.1",
+        "shawnthedon/Pocket-strike-AiS"
       ],
       "repoLabel": "Public companion repository",
       "demoUrl": null
@@ -104,7 +105,9 @@
         "Responsive progressive web application"
       ],
       "repoUrl": "https://github.com/shawnthedon/AlertMeClient",
-      "privateRepos": [],
+      "privateRepos": [
+        "shawnthedon/AlertMeclienth-PWA001"
+      ],
       "repoLabel": "Public repository",
       "demoUrl": "https://alertmeclient.vercel.app"
     },
@@ -399,6 +402,28 @@
         "shawnthedon/Multi-Meta-Matrix"
       ],
       "repoLabel": "Private repository",
+      "demoUrl": null
+    },
+    {
+      "id": "ebfaa",
+      "title": "EBFAA",
+      "subtitle": "Project in account inventory — details pending",
+      "description": "A repository identified in the connected GitHub account inventory. A readable project README was not available during this review, so its purpose, capabilities and implementation status are intentionally left unclaimed pending owner review.",
+      "status": "Details pending",
+      "category": "other",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [],
+      "features": [
+        "Repository identified in the GitHub account inventory",
+        "Project scope and implementation details require review"
+      ],
+      "repoUrl": null,
+      "privateRepos": [
+        "shawnthedon/EBFAA"
+      ],
+      "repoLabel": "Visibility and documentation need verification",
       "demoUrl": null
     }
   ]
