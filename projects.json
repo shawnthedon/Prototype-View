@@ -41,8 +41,8 @@
         "Browser, terminal, files and phone-tool workflows",
         "Operations visibility and supervised execution"
       ],
-      "repoUrl": "https://github.com/shawnthedon/PocketStrikeTeam-A",
-      "repoLabel": "Public companion repository",
+      "repoUrl": null,
+      "repoLabel": "Private source repositories",
       "demoUrl": null
     },
     {
@@ -415,6 +415,36 @@
         "RLS policies and security-definer collaboration helpers"
       ],
       "repoUrl": "https://github.com/shawnthedon/Prototype-View",
+      "repoLabel": "Public repository",
+      "demoUrl": null
+    },
+    {
+      "id": "pocketstrike-psa",
+      "title": "PocketStrike (PSA)",
+      "subtitle": "Native Android AI agent and mobile LLM orchestration app",
+      "description": "A Kotlin and Jetpack Compose Android application combining multi-provider LLM access, an autonomous ReAct agent loop, device tools, MCP client integrations, persistent memory and scheduled background tasks.",
+      "status": "Repository available",
+      "category": "ai mobile",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Material 3",
+        "StateFlow",
+        "Coroutines",
+        "MCP"
+      ],
+      "features": [
+        "Autonomous ReAct agent execution with tool invocation",
+        "Local device telemetry and hardware tools",
+        "MCP client integrations for filesystem, GitHub, search and databases",
+        "Persistent cross-session memory core",
+        "Multi-provider cloud and local model support",
+        "Scheduled background triggers and monitoring"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/PocketStrikeTeam-A",
       "repoLabel": "Public repository",
       "demoUrl": null
     }
