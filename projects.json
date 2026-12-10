@@ -1,0 +1,405 @@
+{
+  "accounts": [
+    {
+      "id": "shawnthedon",
+      "label": "Shawn — Primary GitHub",
+      "profile": "https://github.com/shawnthedon",
+      "repositoryCount": 20
+    },
+    {
+      "id": "ailawalsystems",
+      "label": "Ai-LawaL — Secondary GitHub",
+      "profile": "https://github.com/ailawalsystems",
+      "repositoryCount": 1
+    }
+  ],
+  "sourceNote": "Initial catalogue assembled from repository names, public/private visibility and available README descriptions on 2026-12-10. Descriptions are conservative; entries marked 'Details pending' need owner review. Private repository URLs are intentionally not exposed.",
+  "projects": [
+    {
+      "id": "relay-x-swarm",
+      "title": "Relay X Swarm / PocketStrike",
+      "subtitle": "Android-first AI workstation and agent orchestration platform",
+      "description": "A mobile AI workstation combining cloud and local inference, configurable agents, teams, tools, MCP integrations, a real browser, terminal and device capabilities. The central product direction is to let users direct and supervise coordinated agent work from a phone.",
+      "status": "Active development",
+      "category": "ai mobile",
+      "accounts": [
+        "shawnthedon",
+        "ailawalsystems"
+      ],
+      "stack": [
+        "Flutter",
+        "Dart",
+        "Android",
+        "MCP",
+        "GGUF",
+        "SQLite"
+      ],
+      "features": [
+        "Agent Studio and configurable agent capabilities",
+        "Multi-agent teams, task delegation and orchestration",
+        "Local GGUF inference alongside cloud model providers",
+        "Browser, terminal, files and phone-tool workflows",
+        "Operations visibility and supervised execution"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/PocketStrikeTeam-A",
+      "privateRepos": [
+        "shawnthedon/PocketStrike-A",
+        "ailawalsystems/Relay-x-swarm-0.1"
+      ],
+      "repoLabel": "Public companion repository",
+      "demoUrl": null
+    },
+    {
+      "id": "mmm",
+      "title": "MMM — Mobile Development Suite",
+      "subtitle": "Mobile-first AI agent orchestration dashboard",
+      "description": "A self-hosted, mobile-first control plane for creating agent profiles, composing teams, deploying swarms and governing agent operations through an installable PWA and gateway.",
+      "status": "Active development",
+      "category": "ai web",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Vite",
+        "TypeScript",
+        "Node.js",
+        "SQLite",
+        "MCP",
+        "PWA"
+      ],
+      "features": [
+        "Agent profiles, teams and swarm operations",
+        "Dependency-aware execution and resource allocation",
+        "Model provider catalogue and routing",
+        "OpenClaw skills and MCP integrations",
+        "Security, trust and governance controls"
+      ],
+      "repoUrl": null,
+      "privateRepos": [
+        "shawnthedon/MMM"
+      ],
+      "repoLabel": "Private repository",
+      "demoUrl": null
+    },
+    {
+      "id": "alertme",
+      "title": "AlertMe",
+      "subtitle": "Fintech security research and banking PWA",
+      "description": "A banking-interface research and simulation project focused on examining client-side trust, financial UX and social-engineering risks in a controlled environment. The current product direction also includes beneficiary lookup and transfer-first workflows.",
+      "status": "Active development",
+      "category": "fintech web",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "PWA",
+        "Radix UI"
+      ],
+      "features": [
+        "Banking-style account and beneficiary workflows",
+        "Transfer-first user experience",
+        "Controlled security and social-engineering research scenarios",
+        "Responsive progressive web application"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/AlertMeClient",
+      "privateRepos": [],
+      "repoLabel": "Public repository",
+      "demoUrl": "https://alertmeclient.vercel.app"
+    },
+    {
+      "id": "smartview",
+      "title": "SmartView Pro",
+      "subtitle": "Construction surveying and project intelligence",
+      "description": "A mobile and web product concept for construction-site surveying, spatial measurement, surface analysis and material estimation. The repository set includes an Android foundation and a web prototype.",
+      "status": "Prototype / foundation",
+      "category": "mobile web",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Capacitor"
+      ],
+      "features": [
+        "Construction-site surveying workflows",
+        "Spatial measurement and surface analysis direction",
+        "Material estimation and project intelligence",
+        "Android foundation with clean architecture",
+        "Web prototype and mobile presentation"
+      ],
+      "repoUrl": null,
+      "privateRepos": [
+        "shawnthedon/Walnus-SmartView-Pro",
+        "shawnthedon/Smartview-prototype-webspp"
+      ],
+      "repoLabel": "Private repositories",
+      "demoUrl": "https://smartview-prototype-webspp.vercel.app"
+    },
+    {
+      "id": "pick-your-house",
+      "title": "Pick Your House FCT",
+      "subtitle": "AI-assisted real-estate discovery and agency platform",
+      "description": "A real-estate venture concept for luxury property discovery in Abuja, using natural-language processing, semantic matching and agentic workflows to interpret property requirements.",
+      "status": "Prototype / active concept",
+      "category": "ai web",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Next.js",
+        "NLP",
+        "Embeddings",
+        "Vector search",
+        "Agentic AI"
+      ],
+      "features": [
+        "Natural-language property query interpretation",
+        "Intent, location, budget and amenity extraction",
+        "Semantic property matching",
+        "Specialist agent workflow concept"
+      ],
+      "repoUrl": null,
+      "privateRepos": [
+        "shawnthedon/Real-Estate-Venture"
+      ],
+      "repoLabel": "Private repository",
+      "demoUrl": null
+    },
+    {
+      "id": "prompt-improver",
+      "title": "Prompt Improver",
+      "subtitle": "Prompt engineering and multi-agent research workspace",
+      "description": "An AI-powered prompt engineering and research platform with a technical direction centred on prompt analysis, agent orchestration and knowledge exploration. The repository is currently named Pick-Your-House-NG, so its naming needs owner confirmation.",
+      "status": "Needs naming confirmation",
+      "category": "ai prototype",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "OpenAI",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Prompt engineering and improvement workflows",
+        "Multi-agent task delegation concept",
+        "Knowledge exploration and retrieval direction",
+        "Research-oriented interface"
+      ],
+      "repoUrl": null,
+      "privateRepos": [
+        "shawnthedon/Pick-Your-House-NG"
+      ],
+      "repoLabel": "Private repository",
+      "demoUrl": null
+    },
+    {
+      "id": "octopussi",
+      "title": "Octopussi — AI Swarm Queen",
+      "subtitle": "Holographic agent command deck and Connect SDK",
+      "description": "A holographic command interface for an AI swarm assistant, with voice interaction, live telemetry and companion JavaScript/TypeScript and Python SDKs for connecting other applications.",
+      "status": "Active development",
+      "category": "ai web",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Next.js 16",
+        "Tailwind CSS 4",
+        "anime.js",
+        "TypeScript",
+        "Python SDK"
+      ],
+      "features": [
+        "Holographic command-deck interface",
+        "Voice and message interaction experience",
+        "Live telemetry presentation",
+        "JavaScript/TypeScript Connect SDK",
+        "Python SDK and FastAPI starter"
+      ],
+      "repoUrl": null,
+      "privateRepos": [
+        "shawnthedon/Octopussi"
+      ],
+      "repoLabel": "Private repository",
+      "demoUrl": null
+    },
+    {
+      "id": "holographic-assistant",
+      "title": "Holographic AI Assistant",
+      "subtitle": "NEXUS immersive assistant interface experiment",
+      "description": "An experimental full-screen holographic assistant console with an animated central projection, telemetry rails, voice-channel interaction and reduced-motion support.",
+      "status": "Prototype",
+      "category": "ai prototype",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Web UI",
+        "anime.js",
+        "Canvas",
+        "JavaScript"
+      ],
+      "features": [
+        "Immersive holographic console concept",
+        "Interactive voice-channel visual states",
+        "Live instrumentation architecture",
+        "Reduced-motion accessibility handling"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/v0-holographic-ai-assistant",
+      "privateRepos": [],
+      "repoLabel": "Public repository",
+      "demoUrl": null
+    },
+    {
+      "id": "web3-sentinel",
+      "title": "Web3 Sentinel",
+      "subtitle": "Web3 AI security consultant concept",
+      "description": "A repository identified as a Web3 AI security consultant. A full technical case study is pending review of implementation and current capabilities.",
+      "status": "Details pending",
+      "category": "ai security",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "AI",
+        "Web3",
+        "Security"
+      ],
+      "features": [
+        "Web3 security consultant concept",
+        "Technical capabilities awaiting repository review"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/Web3_sentinel",
+      "privateRepos": [],
+      "repoLabel": "Public repository",
+      "demoUrl": null
+    },
+    {
+      "id": "aws-vpc",
+      "title": "AWS VPC Terraform",
+      "subtitle": "Infrastructure as code and secure networking",
+      "description": "Terraform-based AWS networking work describing isolated public and private subnets, internet gateways and routing tables.",
+      "status": "Repository available",
+      "category": "cloud infrastructure",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Terraform",
+        "AWS",
+        "VPC",
+        "Networking"
+      ],
+      "features": [
+        "Custom Virtual Private Cloud",
+        "Public and private subnet separation",
+        "Internet gateway and route-table configuration"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/aws-vpc-terraform",
+      "privateRepos": [],
+      "repoLabel": "Public repository",
+      "demoUrl": null
+    },
+    {
+      "id": "agentic-mcp",
+      "title": "Awesome Agentic MCP Servers",
+      "subtitle": "Agentic tooling and MCP resource collection",
+      "description": "A public repository positioned as a workflow-enhancement resource for agentic and Model Context Protocol tooling. Catalogue details are pending review.",
+      "status": "Details pending",
+      "category": "ai developer-tools",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "MCP",
+        "AI agents",
+        "Developer tools"
+      ],
+      "features": [
+        "Agentic MCP resource collection",
+        "Repository content awaiting detailed curation"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/Awesome-Agentic-MCP-Servers",
+      "privateRepos": [],
+      "repoLabel": "Public repository",
+      "demoUrl": null
+    },
+    {
+      "id": "px27",
+      "title": "PX27 AGTS",
+      "subtitle": "Agent tooling initiative",
+      "description": "A public repository described as 'Ultimate Power in your pocket'. A verified feature breakdown is pending review.",
+      "status": "Details pending",
+      "category": "ai prototype",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "AI agents"
+      ],
+      "features": [
+        "Agent tooling initiative",
+        "Implementation details pending review"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/px27_agts",
+      "privateRepos": [],
+      "repoLabel": "Public repository",
+      "demoUrl": null
+    },
+    {
+      "id": "prompt-factory",
+      "title": "Prompt Factory",
+      "subtitle": "Prompt research base",
+      "description": "A public repository described as a prompt research base. The repository currently has no README content, so no feature claims are made.",
+      "status": "Repository created · details pending",
+      "category": "ai prototype",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Prompt engineering"
+      ],
+      "features": [
+        "Prompt research repository",
+        "Documentation and implementation details pending"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/Prompt_factory",
+      "privateRepos": [],
+      "repoLabel": "Public repository",
+      "demoUrl": null
+    },
+    {
+      "id": "multi-meta-matrix",
+      "title": "Multi-Meta-Matrix",
+      "subtitle": "MMM Relay — related initiative",
+      "description": "A repository whose current README identifies it as 'MMM RELAY'. Its relationship to the separate MMM project needs confirmation before a fuller case study is published.",
+      "status": "Needs review",
+      "category": "ai prototype",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "AI",
+        "Relay"
+      ],
+      "features": [
+        "Related MMM / Relay initiative",
+        "Project scope needs owner confirmation"
+      ],
+      "repoUrl": null,
+      "privateRepos": [
+        "shawnthedon/Multi-Meta-Matrix"
+      ],
+      "repoLabel": "Private repository",
+      "demoUrl": null
+    }
+  ]
+}
