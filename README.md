@@ -26,6 +26,8 @@ The portfolio highlights a recurring engineering theme across Relay X Swarm, MMM
 
 This is not presented as unrestricted autonomy. Projects distinguish working features, CI-verified paths, device-verification gaps, staged modules and design specifications.
 
+![Supervised agent orchestration workflow](assets/agent-orchestration.svg)
+
 ## 🧭 Project catalogue
 
 The initial catalogue includes:
