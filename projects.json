@@ -13,7 +13,7 @@
       "repositoryCount": 1
     }
   ],
-  "sourceNote": "Initial catalogue assembled from repository names, public/private visibility and available README descriptions on 2026-12-10. Descriptions are conservative; entries marked 'Details pending' need owner review. Private repository URLs are intentionally not exposed.",
+  "sourceNote": "Catalogue reviewed 2026-12-10 against the two connected GitHub account inventories, repository visibility and available READMEs. Private source URLs are withheld. Case-study notes distinguish documented design, working functionality, CI verification and device-verification gaps. Only the SmartView Pro demo is currently linked as a checked live preview.",
   "projects": [
     {
       "id": "relay-x-swarm",
@@ -111,7 +111,7 @@
       ],
       "repoUrl": "https://github.com/shawnthedon/AlertMeClient",
       "repoLabel": "Public repository",
-      "demoUrl": "https://alertmeclient.vercel.app",
+      "demoUrl": null,
       "caseStudy": {
         "challenge": "Financial interfaces must make account identity, beneficiary details and transfer intent clear while helping users recognise the difference between trusted transaction data and convincing-looking interface states.",
         "approach": "The project combines a mobile-first banking interface with controlled research scenarios. The current product direction puts beneficiary lookup and transfer-first interaction ahead of broader account features.",
