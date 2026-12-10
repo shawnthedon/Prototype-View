@@ -4,7 +4,7 @@
       "id": "shawnthedon",
       "label": "Shawn — Primary GitHub",
       "profile": "https://github.com/shawnthedon",
-      "repositoryCount": 20
+      "repositoryCount": 21
     },
     {
       "id": "ailawalsystems",
@@ -388,6 +388,34 @@
       ],
       "repoUrl": null,
       "repoLabel": "Visibility and documentation need verification",
+      "demoUrl": null
+    },
+    {
+      "id": "prototype-view",
+      "title": "Prototype-View",
+      "subtitle": "Portfolio and project showcase engine",
+      "description": "A portfolio platform specification and showcase foundation designed to organise project records, publish case studies, manage visibility, and support collaboration. The documented architecture includes Supabase identity, project invitations, taxonomies, global site configuration, media storage and row-level security.",
+      "status": "Active development",
+      "category": "web portfolio",
+      "accounts": [
+        "shawnthedon"
+      ],
+      "stack": [
+        "Next.js 16",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "RLS"
+      ],
+      "features": [
+        "Portfolio project records and composable case-study blocks",
+        "Project visibility, featured ordering and taxonomies",
+        "Profiles and project collaborator invitations",
+        "Global site configuration and showcase media storage",
+        "RLS policies and security-definer collaboration helpers"
+      ],
+      "repoUrl": "https://github.com/shawnthedon/Prototype-View",
+      "repoLabel": "Public repository",
       "demoUrl": null
     }
   ]
