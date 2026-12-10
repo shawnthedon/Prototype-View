@@ -16,7 +16,7 @@ A responsive, static-first portfolio starter for presenting software products, A
 
 ## Initial catalogue
 
-The first catalogue contains 16 project entries, including Relay X Swarm / PocketStrike, MMM, AlertMe, SmartView Pro, Pick Your House FCT, Prompt Improver, Octopussi, Holographic AI Assistant, Web3 Sentinel, AWS VPC Terraform, Awesome Agentic MCP Servers, PX27 AGTS, Prompt Factory, Multi-Meta-Matrix, EBFAA and Prototype-View.
+The first catalogue contains 17 project entries, including Relay X Swarm, PocketStrike (PSA), MMM, AlertMe, SmartView Pro, Pick Your House FCT, Prompt Improver, Octopussi, Holographic AI Assistant, Web3 Sentinel, AWS VPC Terraform, Awesome Agentic MCP Servers, PX27 AGTS, Prompt Factory, Multi-Meta-Matrix, EBFAA and Prototype-View.
 
 The current account snapshot includes `shawnthedon` and `ailawalsystems`. Descriptions are intentionally conservative. Entries needing more repository review are marked accordingly. Private repository URLs and identifiers are not published in the static catalogue.
 
