@@ -6,7 +6,7 @@ A mobile-first, interactive portfolio showcasing software products, AI systems, 
 
 ## ✦ Explore the portfolio
 
-- Search and filter **17 project records** across **two GitHub accounts**.
+- Search and filter **17 project records** with explicit attribution across two account identities.
 - Open structured case studies covering the problem space, approach, architecture, differentiator and current evidence/status.
 - Explore a dedicated explanation of the agent-orchestration approach.
 - Filter by project category or GitHub account.
@@ -32,8 +32,8 @@ This is not presented as unrestricted autonomy. Projects distinguish working fea
 
 The initial catalogue includes:
 
-- Relay X Swarm
-- PocketStrike (PSA)
+- Relay X Swarm — current Flutter-based workstation, attributed to the primary Shawn account; private source withheld.
+- PocketStrike (PSA) — separate public Kotlin / Jetpack Compose prototype.
 - MMM — Mobile Development Suite
 - AlertMe
 - SmartView Pro
@@ -50,7 +50,7 @@ The initial catalogue includes:
 - EBFAA
 - Prototype-View
 
-The catalogue covers <code>shawnthedon</code> and <code>ailawalsystems</code>. Private source repositories are not linked publicly. Entries with incomplete evidence are explicitly marked for review rather than padded with invented features.
+The catalogue retains separate <code>shawnthedon</code> and <code>ailawalsystems</code> account identities. Project attribution is explicit: the current Flutter-based Relay X Swarm entry belongs to <code>shawnthedon</code>, while the public Kotlin PocketStrike prototype is a separate project. Private source repositories are not linked publicly. Entries with incomplete evidence are explicitly marked for review rather than padded with invented features.
 
 ## 🛠️ Implementation
 
