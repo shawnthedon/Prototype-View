@@ -13,7 +13,7 @@
       "repositoryCount": 1
     }
   ],
-  "sourceNote": "Catalogue reviewed 2026-12-10 against the two connected GitHub account inventories, repository visibility and available READMEs. Private source URLs are withheld. Case-study notes distinguish documented design, working functionality, CI verification and device-verification gaps. Only the SmartView Pro demo is currently linked as a checked live preview.",
+  "sourceNote": "Catalogue reviewed 2026-12-16. Relay X Swarm is attributed to the primary Shawn account; the separate public Kotlin PocketStrike prototype remains a distinct project. Private source URLs are withheld. Case-study notes distinguish documented design, working functionality, CI verification and device-verification gaps.",
   "projects": [
     {
       "id": "relay-x-swarm",
@@ -23,7 +23,7 @@
       "status": "Active development",
       "category": "ai mobile",
       "accounts": [
-        "ailawalsystems"
+        "shawnthedon"
       ],
       "stack": [
         "Flutter",
@@ -48,7 +48,7 @@
         "approach": "Relay is designed around supervised work: a request can become a workflow blueprint, independent agents can work in parallel, dependent steps receive structured hand-offs, and review or approval checkpoints keep the user in control.",
         "architecture": "Flutter and Dart app; Riverpod state management; GoRouter navigation; Drift / SQLite persistence; secure storage; Dio networking; MCP client; Android platform bridges; WebView browser; local GGUF inference.",
         "standout": "A phone-centred orchestration workspace rather than a chat-only interface: Agent Studio, teams, DAG-style swarm workflows, bounded ReAct runs, browser and terminal tools, knowledge and memory, and recoverable checkpoints.",
-        "statusNote": "README status: chat, providers, agents, MCP and connectors are marked working; terminal sandbox is CI-verified. Termux/root/ADB and browser still require device verification; coding-agent HTTP/MCP paths are verified with test doubles; Vercel MCP remains blocked on OAuth approval."
+        "statusNote": "Current Flutter-based Relay X Swarm implementation is maintained under the primary Shawn GitHub account. The source repository is private and is intentionally not linked publicly. This entry is distinct from the separate public Kotlin/Jetpack Compose PocketStrike prototype."
       }
     },
     {
@@ -531,10 +531,10 @@
     },
     {
       "id": "pocketstrike-psa",
-      "title": "PocketStrike (PSA)",
-      "subtitle": "Native Android AI agent and mobile LLM orchestration application",
+      "title": "PocketStrike (PSA) — Kotlin prototype",
+      "subtitle": "Separate native Android AI agent and mobile LLM orchestration prototype",
       "description": "A Kotlin and Jetpack Compose Android application combining multi-provider LLM access, an autonomous ReAct agent loop, device tools, MCP client integrations, persistent memory and scheduled background tasks.",
-      "status": "Repository available",
+      "status": "Separate prototype · public source",
       "category": "ai mobile",
       "accounts": [
         "shawnthedon"
@@ -563,7 +563,7 @@
         "approach": "PocketStrike (PSA) is documented as a Kotlin/Jetpack Compose Android app with a ReAct agent loop, hardware tools, MCP client integrations, persistent memory and scheduled tasks.",
         "architecture": "Kotlin 2.2+, Jetpack Compose / Material 3, MVVM, StateFlow, Coroutines and Android SDK 36 (minimum SDK 26).",
         "standout": "A native Android direction combining device telemetry, model-provider choice, MCP integrations and persistent agent context.",
-        "statusNote": "This is a separate Kotlin repository from the Flutter-based Relay X Swarm project. The README documents its architecture and capabilities; release readiness should be judged from the repository's current build and test status."
+        "statusNote": "This is the separate public Kotlin repository, not the current Flutter-based Relay X Swarm implementation. The README documents its architecture and capabilities; release readiness should be judged from the repository's current build and test status."
       }
     }
   ],
