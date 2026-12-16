@@ -7,7 +7,7 @@ The public portfolio is a static site. Its catalogue lives in <code>projects.jso
 - <code>shawnthedon</code> — primary account (21 repositories inventoried)
 - <code>ailawalsystems</code> — secondary account (1 repository inventoried)
 
-The public-facing catalogue currently contains 17 curated project records across these two accounts. Repository count and project count are different: several repositories are alternate foundations, related work or duplicates rather than separate portfolio projects.
+The public-facing catalogue currently contains 17 curated project records and retains two separate account identities. Repository count and project count are different: several repositories are alternate foundations, related work or duplicates rather than separate portfolio projects. Each project must be attributed to the account that actually owns its source; do not merge projects across accounts by name or similarity.
 
 ## Project record structure
 
