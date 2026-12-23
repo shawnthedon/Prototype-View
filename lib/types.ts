@@ -1,35 +1,13 @@
 // SmartView Pro — Building Visualisation Studio
-// Core domain types (Spec §3, §5, §6, §7, §11)
+// Core domain types (Spec §3, §5, §6, §7, §11). No demo or simulated data.
 
-export type ViewType =
-  | "front"
-  | "rear"
-  | "left"
-  | "right"
-  | "corner"
-  | "detail"
-  | "aerial";
+export type ViewType = "front" | "rear" | "left" | "right" | "corner" | "detail" | "aerial";
 
-export type PhotoStatus =
-  | "uploaded"
-  | "validated"
-  | "prepared"
-  | "ready"
-  | "failed";
+export type PhotoStatus = "uploaded" | "validated" | "prepared" | "ready" | "failed";
 
-export type DesignStatus =
-  | "queued"
-  | "generating"
-  | "completed"
-  | "failed";
+export type DesignStatus = "queued" | "generating" | "completed" | "failed";
 
-export type ProviderType =
-  | "mock"
-  | "cloudflare"
-  | "gemini"
-  | "magic-hour"
-  | "runware"
-  | "cloudinary";
+export type ProviderType = "cloudflare" | "gemini" | "magic-hour" | "runware" | "cloudinary";
 
 export type HealthStatus = "unknown" | "healthy" | "degraded" | "down";
 
@@ -132,6 +110,7 @@ export interface ProviderConfig {
   name: string;
   type: ProviderType;
   model: string;
+  /** Non-secret account identifier. API tokens live only in server environment variables. */
   accountId: string;
   enabled: boolean;
   isPrimary: boolean;
@@ -164,17 +143,75 @@ export interface DiagnosticLog {
   createdAt: string;
 }
 
+// ---- Digital catalogue -------------------------------------------------
+
+export type TemplateId = "classic" | "minimal" | "corporate" | "bold" | "premium";
+
+export type BorderStyle = "none" | "thin" | "double" | "rounded" | "corner" | "thick";
+
+export type PageLayout = "single" | "two-up" | "grid-2x2";
+
+export type PageOrientation = "portrait" | "landscape";
+
+export type HeaderStyle = "band" | "line" | "minimal";
+
+export interface CatalogueCompany {
+  name: string;
+  tagline: string;
+  address: string;
+  phone: string;
+  email: string;
+  website: string;
+  registration: string;
+}
+
+export interface CatalogueTheme {
+  primary: string;
+  accent: string;
+  text: string;
+  background: string;
+  borderColour: string;
+}
+
+export interface CataloguePage {
+  id: string;
+  title: string;
+  /** Design IDs placed on this page, in order */
+  designIds: string[];
+}
+
+export interface Catalogue {
+  id: string;
+  name: string;
+  templateId: TemplateId;
+  company: CatalogueCompany;
+  logoDataUrl: string | null;
+  headerText: string;
+  footerText: string;
+  showPageNumbers: boolean;
+  headerStyle: HeaderStyle;
+  borderStyle: BorderStyle;
+  layout: PageLayout;
+  orientation: PageOrientation;
+  theme: CatalogueTheme;
+  pages: CataloguePage[];
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface StudioState {
   projects: Project[];
   buildings: Building[];
   photos: BuildingPhoto[];
   designs: Design[];
   surfaces: Surface[];
+  catalogues: Catalogue[];
   providers: ProviderConfig[];
   diagnostics: DiagnosticLog[];
   selectedProjectId: string | null;
   selectedBuildingId: string | null;
   selectedPhotoId: string | null;
+  selectedCatalogueId: string | null;
   theme: "light" | "dark";
 }
 
@@ -214,15 +251,7 @@ export const COATINGS = [
   "Custom coating",
 ];
 
-export const FINISHES = [
-  "Matte",
-  "Satin",
-  "Semi-gloss",
-  "Gloss",
-  "Textured",
-  "Sand-textured",
-  "Smooth",
-];
+export const FINISHES = ["Matte", "Satin", "Semi-gloss", "Gloss", "Textured", "Sand-textured", "Smooth"];
 
 export const SURFACE_PRESETS = [
   "Main façade",

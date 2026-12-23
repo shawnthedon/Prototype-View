@@ -4,7 +4,6 @@
 // /api/test-connection; credentials live only in server environment variables.
 
 import type { ProviderConfig, ProviderType } from "./types";
-import { generateWithMockEngine } from "./mockEngine";
 import type { ColourPalette } from "./types";
 
 export interface GenerateRequest {
@@ -52,13 +51,6 @@ export const PROVIDER_CATALOGUE: Array<{
   description: string;
   needsAccountId: boolean;
 }> = [
-  {
-    type: "mock",
-    name: "Demo Engine (offline)",
-    defaultModel: "demo-canvas-v1",
-    description: "Built-in canvas visualisation. Works without keys — ideal for testing the full pipeline.",
-    needsAccountId: false,
-  },
   {
     type: "cloudflare",
     name: "Cloudflare Workers AI",
@@ -118,26 +110,13 @@ export function classifyError(status: number | null, message: string): ProviderE
   return { message, httpStatus: status, errorCode: "UNKNOWN", retryable: status == null };
 }
 
-/** Run generation. Demo Engine runs locally; real providers go through /api/generate. */
+/** Run one generation attempt through the server-side provider route (/api/generate). */
 export async function generateWithProvider(
   provider: ProviderConfig,
   req: GenerateRequest
 ): Promise<GenerateResult> {
   const started = Date.now();
   const requestId = `req-${Math.random().toString(36).slice(2, 10)}`;
-
-  if (provider.type === "mock") {
-    const { generateWithMockEngine } = await import("./mockEngine");
-    await new Promise((r) => setTimeout(r, 700 + Math.random() * 900));
-    const imageDataUrl = await generateWithMockEngine({
-      sourceDataUrl: req.sourceDataUrl,
-      palette: req.palette,
-      styleCategory: req.styleCategory,
-      seed: req.seed,
-      customInstructions: req.customInstructions,
-    });
-    return { imageDataUrl, provider: provider.name, model: provider.model, durationMs: Date.now() - started, httpStatus: 200, requestId };
-  }
 
   let res: Response;
   try {
@@ -173,9 +152,6 @@ export async function generateWithProvider(
 export async function testProviderConnection(
   provider: ProviderConfig
 ): Promise<{ ok: boolean; message: string }> {
-  if (provider.type === "mock") {
-    return { ok: true, message: "Demo Engine is ready (offline, no credentials needed)." };
-  }
   try {
     const res = await fetch("/api/test-connection", {
       method: "POST",

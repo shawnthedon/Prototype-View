@@ -1,291 +1,185 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import {
-  LayoutGrid, Heart, Check, Trash2, RefreshCw, GitCompareArrows,
-  ZoomIn, Copy, X, Loader2, AlertCircle,
-} from "lucide-react";
+import { useState } from "react";
+import { LayoutGrid, Star, Trash2, Check, Maximize2, X, Palette, Send, Sliders } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { uid, nowIso, type Design } from "@/lib/types";
-import { buildProviderChain, generateWithProvider, ProviderFailure } from "@/lib/providers";
-import { Card, CardHeader, Button, Badge, EmptyState, Modal, ColourSwatch } from "./ui";
+import { Card, CardHeader, Button, Badge, EmptyState, StatusDot } from "./ui";
+import { CatalogueBuilder } from "./CatalogueBuilder";
+import type { Design } from "@/lib/types";
 
-export function CatalogueView({ onGoStudio }: { onGoStudio: () => void }) {
-  const { state, updateDesign, deleteDesign, addDesign, logDiagnostic } = useStore();
-  const [compareIds, setCompareIds] = useState<string[]>([]);
-  const [zoomId, setZoomId] = useState<string | null>(null);
-  const [regenerating, setRegenerating] = useState<string | null>(null);
-  const [filter, setFilter] = useState<"all" | "favourites" | "selected">("all");
+type Tab = "designs" | "customise";
 
-  const designs = useMemo(
-    () =>
-      state.designs
-        .filter((d) => d.buildingId === state.selectedBuildingId)
-        .sort((a, b) => a.number - b.number),
-    [state.designs, state.selectedBuildingId]
-  );
-
-  const visible = designs.filter((d) =>
-    filter === "all" ? true : filter === "favourites" ? d.isFavourite : d.isSelected
-  );
-
-  const building = state.buildings.find((b) => b.id === state.selectedBuildingId);
-  const zoomDesign = designs.find((d) => d.id === zoomId);
-  const compareDesigns = compareIds
-    .map((id) => designs.find((d) => d.id === id))
-    .filter((d): d is Design => Boolean(d));
-
-  const toggleCompare = (id: string) => {
-    setCompareIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : prev.length >= 2 ? [prev[1], id] : [...prev, id]
-    );
-  };
-
-  const selectPreferred = (id: string) => {
-    designs.forEach((d) => updateDesign(d.id, { isSelected: d.id === id }));
-    logDiagnostic({
-      projectId: state.selectedProjectId,
-      buildingId: state.selectedBuildingId,
-      jobId: id,
-      requestId: `select-${id}`,
-      provider: "local",
-      model: "catalogue",
-      status: "Design saved",
-      sourceWidth: null, sourceHeight: null, generationWidth: null, generationHeight: null,
-      payloadBytes: null, durationMs: null, httpStatus: null, errorCode: null, retryable: null,
-      message: `Preferred design selected (ready for quotation)`,
-    });
-  };
-
-  const regenerate = async (design: Design) => {
-    const photo = state.photos.find((p) => p.id === design.photoId);
-    if (!photo?.generationDataUrl) return;
-    const chain = buildProviderChain(state.providers);
-    if (chain.length === 0) return;
-    setRegenerating(design.id);
-    updateDesign(design.id, { status: "generating", error: null });
-    let lastError: ProviderFailure | null = null;
-    let ok = false;
-    for (const provider of chain) {
-      try {
-        const result = await generateWithProvider(provider, {
-          sourceDataUrl: photo.generationDataUrl,
-          styleCategory: design.styleCategory,
-          palette: design.palette,
-          coating: design.coating,
-          finish: design.finish,
-          customInstructions: design.customInstructions,
-          seed: `${photo.id}-${design.id}-${Date.now()}`,
-        });
-        updateDesign(design.id, {
-          status: "completed",
-          imageDataUrl: result.imageDataUrl,
-          provider: result.provider,
-          model: result.model,
-          completedAt: nowIso(),
-          error: null,
-        });
-        logDiagnostic({
-          projectId: state.selectedProjectId, buildingId: design.buildingId, jobId: design.id,
-          requestId: result.requestId, provider: result.provider, model: result.model,
-          status: "Generation completed", sourceWidth: photo.originalWidth, sourceHeight: photo.originalHeight,
-          generationWidth: photo.generationWidth, generationHeight: photo.generationHeight,
-          payloadBytes: photo.generationPayloadBytes, durationMs: result.durationMs,
-          httpStatus: result.httpStatus, errorCode: null, retryable: null,
-          message: `Design ${design.number} regenerated`,
-        });
-        ok = true;
-        break;
-      } catch (err) {
-        lastError = err instanceof ProviderFailure ? err : new ProviderFailure({ message: err instanceof Error ? err.message : "Unknown", httpStatus: null, errorCode: "UNKNOWN", retryable: false });
-        if (!lastError.retryable) break;
-      }
-    }
-    if (!ok) updateDesign(design.id, { status: "failed", error: lastError?.message ?? "Regeneration failed" });
-    setRegenerating(null);
-  };
-
-  const createVariation = (design: Design) => {
-    const maxNumber = designs.reduce((m, d) => Math.max(m, d.number), 0);
-    const variation: Design = {
-      ...design,
-      id: uid(),
-      number: maxNumber + 1,
-      name: `${design.name} (variation)`,
-      status: "queued",
-      imageDataUrl: null,
-      error: null,
-      isFavourite: false,
-      isSelected: false,
-      createdAt: nowIso(),
-      completedAt: null,
-    };
-    addDesign(variation);
-    // auto-regenerate the variation
-    setTimeout(() => regenerate(variation), 50);
-  };
-
-  if (!building) {
-    return (
-      <Card>
-        <EmptyState icon={<LayoutGrid size={22} />} title="No building selected" hint="Select a building to view its design catalogue." />
-      </Card>
-    );
-  }
-
+export function CatalogueView({ onGoStudio, onGoPublish }: { onGoStudio: () => void; onGoPublish: () => void }) {
+  const [tab, setTab] = useState<Tab>("designs");
   return (
     <div className="space-y-4">
-      <Card>
-        <CardHeader
-          title={`Design catalogue — Building ${building.number}`}
-          subtitle={`${designs.length} design${designs.length === 1 ? "" : "s"} · target 12 per building · successful designs are never lost when another fails`}
-          action={
-            <div className="flex gap-1.5">
-              {(["all", "favourites", "selected"] as const).map((f) => (
-                <button
-                  key={f}
-                  onClick={() => setFilter(f)}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium capitalize ${filter === f ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}`}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
-          }
-        />
-        {visible.length === 0 ? (
+      <div role="tablist" className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+        {([
+          { id: "designs", label: "Designs", icon: <LayoutGrid size={16} /> },
+          { id: "customise", label: "Customise", icon: <Sliders size={16} /> },
+        ] as const).map((t) => (
+          <button
+            key={t.id}
+            role="tab"
+            aria-selected={tab === t.id}
+            onClick={() => setTab(t.id)}
+            className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg text-sm font-medium ${
+              tab === t.id ? "bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white" : "text-slate-600 dark:text-slate-300"
+            }`}
+          >
+            {t.icon}
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "designs" ? <DesignGallery onGoStudio={onGoStudio} onGoPublish={onGoPublish} /> : <CatalogueBuilder />}
+    </div>
+  );
+}
+
+function DesignGallery({ onGoStudio, onGoPublish }: { onGoStudio: () => void; onGoPublish: () => void }) {
+  const { state, updateDesign, deleteDesign } = useStore();
+  const [filter, setFilter] = useState<"all" | "favourites" | "selected">("all");
+  const [zoom, setZoom] = useState<Design | null>(null);
+
+  const building = state.buildings.find((b) => b.id === state.selectedBuildingId);
+  const designs = state.designs
+    .filter((d) => d.buildingId === building?.id)
+    .filter((d) => (filter === "favourites" ? d.isFavourite : filter === "selected" ? d.isSelected : true))
+    .sort((a, b) => a.number - b.number);
+
+  const select = (d: Design) => {
+    // One preferred design per building
+    state.designs
+      .filter((x) => x.buildingId === d.buildingId && x.isSelected && x.id !== d.id)
+      .forEach((x) => updateDesign(x.id, { isSelected: false }));
+    updateDesign(d.id, { isSelected: !d.isSelected });
+  };
+
+  return (
+    <Card>
+      <CardHeader
+        title={building ? `Building ${building.number} — ${building.name}` : "Generated designs"}
+        subtitle={`${designs.length} shown`}
+        action={
+          <div className="flex w-full flex-wrap gap-1.5 sm:w-auto">
+            {(["all", "favourites", "selected"] as const).map((f) => (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                className={`min-h-[36px] rounded-lg px-3 text-xs font-medium capitalize ${
+                  filter === f ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                }`}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+        }
+      />
+      <div className="p-3 sm:p-5">
+        {!building ? (
+          <EmptyState icon={<LayoutGrid size={22} />} title="No building selected" hint="Select a building in Projects to see its designs." />
+        ) : designs.length === 0 ? (
           <EmptyState
-            icon={<LayoutGrid size={22} />}
-            title={designs.length === 0 ? "No designs yet" : "No designs in this filter"}
-            hint={designs.length === 0 ? "Generate alternatives in the Design Studio. Each design is saved individually with its palette, coating, provider and prompt." : "Try a different filter."}
-            action={designs.length === 0 ? <Button onClick={onGoStudio}>Open Design Studio</Button> : undefined}
+            icon={<Palette size={22} />}
+            title={filter === "all" ? "No designs yet" : "No designs in this filter"}
+            hint="Generate visualisations in the Design Studio. They appear here for review and catalogue placement."
+            action={filter === "all" ? <Button onClick={onGoStudio}>Open Design Studio</Button> : undefined}
           />
         ) : (
-          <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-3">
-            {visible.map((d) => (
-              <div
-                key={d.id}
-                className={`overflow-hidden rounded-2xl border-2 bg-white dark:bg-slate-900 ${d.isSelected ? "border-green-500" : "border-slate-200 dark:border-slate-800"}`}
-              >
-                <div className="relative">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+            {designs.map((d) => (
+              <div key={d.id} className={`overflow-hidden rounded-xl border bg-white dark:bg-slate-900 ${d.isSelected ? "border-brand-600 ring-2 ring-brand-500/30" : "border-slate-200 dark:border-slate-700"}`}>
+                <button className="relative flex aspect-square w-full items-center justify-center bg-slate-100 dark:bg-slate-800" onClick={() => d.imageDataUrl && setZoom(d)} aria-label={`View ${d.name}`}>
                   {d.imageDataUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={d.imageDataUrl} alt={d.name} className="aspect-[4/3] w-full object-cover" />
+                    <img src={d.imageDataUrl} alt={d.name} loading="lazy" className="h-full w-full object-contain" />
                   ) : (
-                    <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-slate-100 text-slate-400 dark:bg-slate-800">
-                      {d.status === "generating" || regenerating === d.id ? (
-                        <Loader2 size={28} className="animate-spin" />
-                      ) : d.status === "failed" ? (
-                        <AlertCircle size={28} className="text-red-400" />
-                      ) : (
-                        <LayoutGrid size={28} />
-                      )}
-                      <span className="text-xs capitalize">{d.status}</span>
+                    <span className="px-3 text-center text-xs text-red-600 dark:text-red-400">{d.error ?? (d.status === "generating" ? "Generating…" : "No image")}</span>
+                  )}
+                  {d.imageDataUrl && <Maximize2 size={16} className="absolute bottom-2 right-2 rounded bg-black/50 p-0.5 text-white" />}
+                </button>
+                <div className="space-y-2 p-2.5">
+                  <div>
+                    <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">{d.number}. {d.name}</p>
+                    <div className="mt-0.5 flex items-center gap-1.5">
+                      <StatusDot status={d.status} />
+                      <span className="text-[11px] capitalize text-slate-500">{d.status}</span>
+                      {d.isSelected && <Badge tone="green">Preferred</Badge>}
                     </div>
-                  )}
-                  <div className="absolute left-2 top-2 flex gap-1">
-                    <Badge tone="slate">#{d.number}</Badge>
-                    {d.isSelected && <Badge tone="green"><Check size={11} /> Preferred</Badge>}
                   </div>
-                  <button
-                    onClick={() => updateDesign(d.id, { isFavourite: !d.isFavourite })}
-                    className={`absolute right-2 top-2 rounded-full p-2 ${d.isFavourite ? "bg-red-500 text-white" : "bg-white/90 text-slate-500"}`}
-                    aria-label="Favourite"
-                  >
-                    <Heart size={15} fill={d.isFavourite ? "currentColor" : "none"} />
-                  </button>
-                </div>
-                <div className="space-y-2 p-3">
-                  <p className="truncate text-sm font-medium text-slate-900 dark:text-white">{d.name}</p>
-                  <div className="flex flex-wrap gap-1">
-                    <Badge tone="blue">{d.styleCategory}</Badge>
-                    <Badge tone="slate">{d.finish}</Badge>
-                  </div>
-                  <div className="flex flex-wrap gap-x-3 gap-y-1">
-                    <ColourSwatch colour={d.palette.main} label="Main" />
-                    <ColourSwatch colour={d.palette.accent} label="Accent" />
-                    <ColourSwatch colour={d.palette.plinth} label="Plinth" />
-                  </div>
-                  <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
-                    {d.provider} · {d.model}
-                  </p>
-                  {d.error && (
-                    <p className="rounded-lg bg-red-50 px-2 py-1.5 text-[11px] text-red-700 dark:bg-red-950/30 dark:text-red-300">{d.error}</p>
-                  )}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <Button variant="secondary" onClick={() => selectPreferred(d.id)} disabled={!d.imageDataUrl} className="min-h-[36px] px-3 text-xs">
-                      <Check size={14} /> Select
-                    </Button>
-                    <Button variant="secondary" onClick={() => toggleCompare(d.id)} className="min-h-[36px] px-3 text-xs">
-                      <GitCompareArrows size={14} /> Compare
-                    </Button>
-                    <Button variant="secondary" onClick={() => setZoomId(d.id)} disabled={!d.imageDataUrl} className="min-h-[36px] px-3 text-xs">
-                      <ZoomIn size={14} /> Zoom
-                    </Button>
-                    <Button variant="secondary" onClick={() => regenerate(d)} disabled={regenerating === d.id} className="min-h-[36px] px-3 text-xs">
-                      <RefreshCw size={14} /> Regenerate
-                    </Button>
-                    <Button variant="secondary" onClick={() => createVariation(d)} className="min-h-[36px] px-3 text-xs">
-                      <Copy size={14} /> Variation
-                    </Button>
-                    <Button
-                      variant="danger"
-                      onClick={() => { if (confirm(`Delete design #${d.number}?`)) deleteDesign(d.id); }}
-                      className="min-h-[36px] px-3 text-xs"
-                    >
-                      <Trash2 size={14} />
-                    </Button>
+                  <div className="flex items-center gap-1">
+                    <IconBtn label={d.isFavourite ? "Remove favourite" : "Favourite"} onClick={() => updateDesign(d.id, { isFavourite: !d.isFavourite })} active={d.isFavourite}>
+                      <Star size={16} fill={d.isFavourite ? "currentColor" : "none"} />
+                    </IconBtn>
+                    <IconBtn label={d.isSelected ? "Unselect" : "Select as preferred"} onClick={() => select(d)} active={d.isSelected} disabled={d.status !== "completed"}>
+                      <Check size={16} />
+                    </IconBtn>
+                    <IconBtn label="Delete design" onClick={() => { if (confirm(`Delete ${d.name}?`)) deleteDesign(d.id); }} danger>
+                      <Trash2 size={16} />
+                    </IconBtn>
                   </div>
                 </div>
               </div>
             ))}
           </div>
         )}
-      </Card>
-
-      {/* Compare tray */}
-      {compareDesigns.length > 0 && (
-        <Card>
-          <CardHeader
-            title="Side-by-side comparison"
-            subtitle="Select up to 2 designs with Compare"
-            action={<Button variant="secondary" onClick={() => setCompareIds([])}><X size={14} /> Clear</Button>}
-          />
-          <div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-5">
-            {compareDesigns.map((d) => (
-              <div key={d.id}>
-                {d.imageDataUrl && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={d.imageDataUrl} alt={d.name} className="w-full rounded-xl object-cover" />
-                )}
-                <p className="mt-2 text-sm font-medium text-slate-900 dark:text-white">#{d.number} — {d.name}</p>
-                <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
-                  <ColourSwatch colour={d.palette.main} label="Main" />
-                  <ColourSwatch colour={d.palette.secondary} label="Secondary" />
-                  <ColourSwatch colour={d.palette.accent} label="Accent" />
-                  <ColourSwatch colour={d.palette.trim} label="Trim" />
-                  <ColourSwatch colour={d.palette.plinth} label="Plinth" />
-                </div>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{d.coating} · {d.finish}</p>
-              </div>
-            ))}
+        {designs.some((d) => d.isSelected) && (
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
+            <Button variant="secondary" onClick={onGoPublish}><Send size={16} /> Publish catalogue</Button>
           </div>
-        </Card>
+        )}
+      </div>
+
+      {zoom?.imageDataUrl && (
+        <div className="fixed inset-0 z-[60] flex flex-col bg-black/90" role="dialog" aria-modal="true" aria-label={zoom.name}>
+          <div className="flex items-center justify-between gap-3 p-3 text-white">
+            <p className="min-w-0 truncate text-sm font-medium">{zoom.name}</p>
+            <button onClick={() => setZoom(null)} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl hover:bg-white/10" aria-label="Close">
+              <X size={22} />
+            </button>
+          </div>
+          <div className="flex-1 overflow-auto p-3">
+            <img src={zoom.imageDataUrl} alt={zoom.name} className="mx-auto h-auto w-full max-w-3xl" />
+          </div>
+        </div>
       )}
+    </Card>
+  );
+}
 
-      <Modal open={Boolean(zoomDesign)} onClose={() => setZoomId(null)} title={zoomDesign ? `#${zoomDesign.number} — ${zoomDesign.name}` : ""}>
-        {zoomDesign?.imageDataUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={zoomDesign.imageDataUrl} alt={zoomDesign.name} className="w-full rounded-xl" />
-        )}
-        {zoomDesign && (
-          <div className="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-300">
-            <p><span className="font-medium">Style:</span> {zoomDesign.styleCategory} · <span className="font-medium">Coating:</span> {zoomDesign.coating} · <span className="font-medium">Finish:</span> {zoomDesign.finish}</p>
-            <p><span className="font-medium">Provider:</span> {zoomDesign.provider} ({zoomDesign.model})</p>
-            <p><span className="font-medium">Prompt:</span> {zoomDesign.prompt || "Preservation-first prompt (see Studio)"}</p>
-          </div>
-        )}
-      </Modal>
-    </div>
+function IconBtn({
+  children,
+  label,
+  onClick,
+  active,
+  danger,
+  disabled,
+}: {
+  children: React.ReactNode;
+  label: string;
+  onClick: () => void;
+  active?: boolean;
+  danger?: boolean;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      title={label}
+      className={`flex h-10 flex-1 items-center justify-center rounded-lg disabled:opacity-30 ${
+        danger
+          ? "text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30"
+          : active
+          ? "bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300"
+          : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+      }`}
+    >
+      {children}
+    </button>
   );
 }

@@ -1,18 +1,10 @@
 "use client";
 
 // Global Studio store — React Context + localStorage persistence.
-// Production replaces this with a server database (Supabase/Postgres) +
-// encrypted credential store; the state shape stays the same.
+// Starts EMPTY: no demo, seed or simulated data. Production replaces this with a
+// server database and encrypted credential store; the state shape stays the same.
 
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type {
   StudioState,
   Project,
@@ -22,49 +14,65 @@ import type {
   Surface,
   ProviderConfig,
   DiagnosticLog,
+  Catalogue,
+  TemplateId,
 } from "./types";
 import { uid, nowIso } from "./types";
-import { buildSeedState } from "./seed";
+import { createCatalogueFromTemplate } from "./catalogue";
 
-const STORAGE_KEY = "smartview-studio-v1";
+const STORAGE_KEY = "smartview-studio-v2";
+const LEGACY_KEYS = ["smartview-studio-v1"];
+
+export function emptyState(): StudioState {
+  return {
+    projects: [],
+    buildings: [],
+    photos: [],
+    designs: [],
+    surfaces: [],
+    catalogues: [],
+    providers: [],
+    diagnostics: [],
+    selectedProjectId: null,
+    selectedBuildingId: null,
+    selectedPhotoId: null,
+    selectedCatalogueId: null,
+    theme: "light",
+  };
+}
 
 interface StoreContextValue {
   state: StudioState;
   ready: boolean;
-  // projects
   createProject: (input: { name: string; client: string; address: string; notes: string }) => string;
   updateProject: (id: string, patch: Partial<Project>) => void;
   deleteProject: (id: string) => void;
   selectProject: (id: string) => void;
-  // buildings
   createBuilding: (input: { projectId: string; name: string; description: string }) => string;
   updateBuilding: (id: string, patch: Partial<Building>) => void;
   deleteBuilding: (id: string) => void;
   selectBuilding: (id: string) => void;
-  // photos
   addPhoto: (photo: BuildingPhoto) => void;
   updatePhoto: (id: string, patch: Partial<BuildingPhoto>) => void;
   deletePhoto: (id: string) => void;
   selectPhoto: (id: string) => void;
-  // designs
   addDesign: (design: Design) => void;
   updateDesign: (id: string, patch: Partial<Design>) => void;
   deleteDesign: (id: string) => void;
-  // surfaces
   addSurface: (surface: Surface) => void;
   updateSurface: (id: string, patch: Partial<Surface>) => void;
   deleteSurface: (id: string) => void;
-  // providers
+  createCatalogue: (templateId: TemplateId, name: string) => string;
+  updateCatalogue: (id: string, patch: Partial<Catalogue>) => void;
+  deleteCatalogue: (id: string) => void;
+  selectCatalogue: (id: string) => void;
   updateProvider: (id: string, patch: Partial<ProviderConfig>) => void;
   addProvider: (provider: ProviderConfig) => void;
   deleteProvider: (id: string) => void;
-  // diagnostics
   logDiagnostic: (entry: Omit<DiagnosticLog, "id" | "createdAt">) => void;
   clearDiagnostics: () => void;
-  // theme
   setTheme: (theme: "light" | "dark") => void;
-  // data
-  resetDemoData: () => void;
+  clearAllData: () => void;
   exportAll: () => string;
   importAll: (json: string) => boolean;
 }
@@ -77,22 +85,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    (async () => {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw) as StudioState;
-          setState(parsed);
-        } else {
-          const seed = await buildSeedState();
-          setState(seed);
-        }
-      } catch {
-        const seed = await buildSeedState();
-        setState(seed);
-      }
-      setReady(true);
-    })();
+    try {
+      // Remove the earlier prototype's storage, which contained demo data.
+      LEGACY_KEYS.forEach((k) => localStorage.removeItem(k));
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? (JSON.parse(raw) as Partial<StudioState>) : null;
+      setState({ ...emptyState(), ...(parsed ?? {}) } as StudioState);
+    } catch {
+      setState(emptyState());
+    }
+    setReady(true);
   }, []);
 
   useEffect(() => {
@@ -102,7 +104,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch {
-        // Storage full (large images) — keep in-memory state, warn via diagnostics
+        // Storage full (large images). In-memory state is kept.
       }
     }, 400);
   }, [state]);
@@ -117,13 +119,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo<StoreContextValue>(() => {
-    const fallback: StudioState = {
-      projects: [], buildings: [], photos: [], designs: [], surfaces: [],
-      providers: [], diagnostics: [],
-      selectedProjectId: null, selectedBuildingId: null, selectedPhotoId: null,
-      theme: "light",
-    };
-    const s = state ?? fallback;
+    const s = state ?? emptyState();
 
     return {
       state: s,
@@ -143,17 +139,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       updateProject: (id, patchObj) =>
         patch((prev) => ({
           ...prev,
-          projects: prev.projects.map((p) =>
-            p.id === id ? { ...p, ...patchObj, updatedAt: nowIso() } : p
-          ),
+          projects: prev.projects.map((p) => (p.id === id ? { ...p, ...patchObj, updatedAt: nowIso() } : p)),
         })),
       deleteProject: (id) =>
         patch((prev) => {
           const buildings = prev.buildings.filter((b) => b.projectId !== id);
           const buildingIds = new Set(buildings.map((b) => b.id));
-          const photos = prev.photos.filter((p) => p.projectId !== id);
-          const designs = prev.designs.filter((d) => d.projectId !== id);
-          const surfaces = prev.surfaces.filter((x) => x.projectId !== id);
           const remaining = prev.projects.filter((p) => p.id !== id);
           const selProject = prev.selectedProjectId === id ? remaining[0]?.id ?? null : prev.selectedProjectId;
           const selBuilding =
@@ -164,9 +155,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             ...prev,
             projects: remaining,
             buildings,
-            photos,
-            designs,
-            surfaces,
+            photos: prev.photos.filter((p) => p.projectId !== id),
+            designs: prev.designs.filter((d) => d.projectId !== id),
+            surfaces: prev.surfaces.filter((x) => x.projectId !== id),
             selectedProjectId: selProject,
             selectedBuildingId: selBuilding,
             selectedPhotoId: null,
@@ -175,9 +166,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       selectProject: (id) =>
         patch((prev) => {
           const firstBuilding = prev.buildings.find((b) => b.projectId === id);
-          const firstPhoto = firstBuilding
-            ? prev.photos.find((p) => p.buildingId === firstBuilding.id)
-            : undefined;
+          const firstPhoto = firstBuilding ? prev.photos.find((p) => p.buildingId === firstBuilding.id) : undefined;
           return {
             ...prev,
             selectedProjectId: id,
@@ -189,8 +178,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         const id = uid();
         const t = nowIso();
         patch((prev) => {
-          const number =
-            prev.buildings.filter((b) => b.projectId === input.projectId).length + 1;
+          const number = prev.buildings.filter((b) => b.projectId === input.projectId).length + 1;
           return {
             ...prev,
             buildings: [
@@ -206,9 +194,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       updateBuilding: (id, patchObj) =>
         patch((prev) => ({
           ...prev,
-          buildings: prev.buildings.map((b) =>
-            b.id === id ? { ...b, ...patchObj, updatedAt: nowIso() } : b
-          ),
+          buildings: prev.buildings.map((b) => (b.id === id ? { ...b, ...patchObj, updatedAt: nowIso() } : b)),
         })),
       deleteBuilding: (id) =>
         patch((prev) => {
@@ -232,17 +218,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           const firstPhoto = prev.photos.find((p) => p.buildingId === id);
           return { ...prev, selectedBuildingId: id, selectedPhotoId: firstPhoto?.id ?? null };
         }),
-      addPhoto: (photo) =>
-        patch((prev) => ({
-          ...prev,
-          photos: [...prev.photos, photo],
-          selectedPhotoId: photo.id,
-        })),
+      addPhoto: (photo) => patch((prev) => ({ ...prev, photos: [...prev.photos, photo], selectedPhotoId: photo.id })),
       updatePhoto: (id, patchObj) =>
-        patch((prev) => ({
-          ...prev,
-          photos: prev.photos.map((p) => (p.id === id ? { ...p, ...patchObj } : p)),
-        })),
+        patch((prev) => ({ ...prev, photos: prev.photos.map((p) => (p.id === id ? { ...p, ...patchObj } : p)) })),
       deletePhoto: (id) =>
         patch((prev) => ({
           ...prev,
@@ -251,52 +229,58 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           selectedPhotoId: prev.selectedPhotoId === id ? null : prev.selectedPhotoId,
         })),
       selectPhoto: (id) => patch((prev) => ({ ...prev, selectedPhotoId: id })),
-      addDesign: (design) =>
-        patch((prev) => ({ ...prev, designs: [...prev.designs, design] })),
+      addDesign: (design) => patch((prev) => ({ ...prev, designs: [...prev.designs, design] })),
       updateDesign: (id, patchObj) =>
-        patch((prev) => ({
-          ...prev,
-          designs: prev.designs.map((d) => (d.id === id ? { ...d, ...patchObj } : d)),
-        })),
+        patch((prev) => ({ ...prev, designs: prev.designs.map((d) => (d.id === id ? { ...d, ...patchObj } : d)) })),
       deleteDesign: (id) =>
-        patch((prev) => ({ ...prev, designs: prev.designs.filter((d) => d.id !== id) })),
-      addSurface: (surface) =>
-        patch((prev) => ({ ...prev, surfaces: [...prev.surfaces, surface] })),
+        patch((prev) => ({
+          ...prev,
+          designs: prev.designs.filter((d) => d.id !== id),
+          // Remove the design from any catalogue page it was placed on
+          catalogues: prev.catalogues.map((c) => ({
+            ...c,
+            pages: c.pages.map((p) => ({ ...p, designIds: p.designIds.filter((x) => x !== id) })),
+          })),
+        })),
+      addSurface: (surface) => patch((prev) => ({ ...prev, surfaces: [...prev.surfaces, surface] })),
       updateSurface: (id, patchObj) =>
+        patch((prev) => ({ ...prev, surfaces: prev.surfaces.map((x) => (x.id === id ? { ...x, ...patchObj } : x)) })),
+      deleteSurface: (id) => patch((prev) => ({ ...prev, surfaces: prev.surfaces.filter((x) => x.id !== id) })),
+      createCatalogue: (templateId, name) => {
+        const cat = createCatalogueFromTemplate(templateId, name);
+        patch((prev) => ({ ...prev, catalogues: [...prev.catalogues, cat], selectedCatalogueId: cat.id }));
+        return cat.id;
+      },
+      updateCatalogue: (id, patchObj) =>
         patch((prev) => ({
           ...prev,
-          surfaces: prev.surfaces.map((x) => (x.id === id ? { ...x, ...patchObj } : x)),
+          catalogues: prev.catalogues.map((c) => (c.id === id ? { ...c, ...patchObj, updatedAt: nowIso() } : c)),
         })),
-      deleteSurface: (id) =>
-        patch((prev) => ({ ...prev, surfaces: prev.surfaces.filter((x) => x.id !== id) })),
+      deleteCatalogue: (id) =>
+        patch((prev) => ({
+          ...prev,
+          catalogues: prev.catalogues.filter((c) => c.id !== id),
+          selectedCatalogueId: prev.selectedCatalogueId === id ? null : prev.selectedCatalogueId,
+        })),
+      selectCatalogue: (id) => patch((prev) => ({ ...prev, selectedCatalogueId: id })),
       updateProvider: (id, patchObj) =>
-        patch((prev) => ({
-          ...prev,
-          providers: prev.providers.map((p) => (p.id === id ? { ...p, ...patchObj } : p)),
-        })),
-      addProvider: (provider) =>
-        patch((prev) => ({ ...prev, providers: [...prev.providers, provider] })),
-      deleteProvider: (id) =>
-        patch((prev) => ({ ...prev, providers: prev.providers.filter((p) => p.id !== id) })),
+        patch((prev) => ({ ...prev, providers: prev.providers.map((p) => (p.id === id ? { ...p, ...patchObj } : p)) })),
+      addProvider: (provider) => patch((prev) => ({ ...prev, providers: [...prev.providers, provider] })),
+      deleteProvider: (id) => patch((prev) => ({ ...prev, providers: prev.providers.filter((p) => p.id !== id) })),
       logDiagnostic: (entry) =>
         patch((prev) => ({
           ...prev,
-          diagnostics: [
-            { ...entry, id: uid(), createdAt: nowIso() },
-            ...prev.diagnostics,
-          ].slice(0, 300),
+          diagnostics: [{ ...entry, id: uid(), createdAt: nowIso() }, ...prev.diagnostics].slice(0, 300),
         })),
       clearDiagnostics: () => patch((prev) => ({ ...prev, diagnostics: [] })),
       setTheme: (theme) => patch((prev) => ({ ...prev, theme })),
-      resetDemoData: () => {
-        buildSeedState().then((seed) => setState(seed));
-      },
+      clearAllData: () => setState(emptyState()),
       exportAll: () => JSON.stringify(s, null, 2),
       importAll: (json) => {
         try {
-          const parsed = JSON.parse(json) as StudioState;
+          const parsed = JSON.parse(json) as Partial<StudioState>;
           if (!parsed.projects || !parsed.buildings) return false;
-          setState(parsed);
+          setState({ ...emptyState(), ...parsed } as StudioState);
           return true;
         } catch {
           return false;

@@ -139,7 +139,7 @@ export function SurfacesView() {
               {!SURFACE_PRESETS.includes(form.name) && <option value={form.name}>{form.name}</option>}
             </select>
           </Field>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="Area (m²)">
               <input type="number" min={0} className={inputCls} value={form.area ?? ""} onChange={(e) => setForm({ ...form, area: Number(e.target.value) || null })} />
             </Field>
@@ -152,7 +152,7 @@ export function SurfacesView() {
               {COATINGS.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </Field>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="Colour">
               <input type="color" className="h-10 w-full cursor-pointer rounded-xl border border-slate-300 dark:border-slate-700" value={form.colour} onChange={(e) => setForm({ ...form, colour: e.target.value })} />
             </Field>
@@ -162,7 +162,7 @@ export function SurfacesView() {
               </select>
             </Field>
           </div>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Field label="Coats">
               <input type="number" min={1} max={5} className={inputCls} value={form.coats} onChange={(e) => setForm({ ...form, coats: Number(e.target.value) || 1 })} />
             </Field>

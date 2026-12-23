@@ -39,15 +39,16 @@ export interface QuotationInputs {
   taxPct: number;
 }
 
+// No preset prices: every rate must be entered from approved supplier/operator rates.
 export const DEFAULT_QUOTATION_INPUTS: QuotationInputs = {
-  paintPricePerLitre: 8500,
-  primerPricePerLitre: 6200,
-  labourRatePerM2: 4500,
-  prepRatePerM2: 1800,
-  equipmentCost: 150000,
-  transportCost: 75000,
+  paintPricePerLitre: 0,
+  primerPricePerLitre: 0,
+  labourRatePerM2: 0,
+  prepRatePerM2: 0,
+  equipmentCost: 0,
+  transportCost: 0,
   otherCost: 0,
-  marginPct: 15,
+  marginPct: 0,
   taxPct: 7.5,
 };
 

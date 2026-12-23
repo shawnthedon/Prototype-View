@@ -11,7 +11,7 @@ import { PROVIDER_CATALOGUE, testProviderConnection } from "@/lib/providers";
 import { Card, CardHeader, Button, Badge, Modal, Field, inputCls, StatusDot, EmptyState } from "./ui";
 
 export function SettingsView() {
-  const { state, updateProvider, addProvider, deleteProvider, clearDiagnostics, exportAll, importAll, resetDemoData } = useStore();
+  const { state, updateProvider, addProvider, deleteProvider, clearDiagnostics, exportAll, importAll, clearAllData } = useStore();
   const [editing, setEditing] = useState<string | null>(null);
   const [form, setForm] = useState<ProviderConfig | null>(null);
   const [testing, setTesting] = useState<string | null>(null);
@@ -150,7 +150,7 @@ export function SettingsView() {
               </div>
             ))}
           {state.providers.length === 0 && (
-            <EmptyState icon={<KeyRound size={22} />} title="No providers" hint="Add a provider above. The Demo Engine works without credentials." />
+            <EmptyState icon={<KeyRound size={22} />} title="No providers" hint="Add a provider above. Real providers need server-side credentials." />
           )}
         </div>
         <div className="border-t border-slate-100 px-4 py-3 dark:border-slate-800 sm:px-5">
@@ -220,8 +220,8 @@ export function SettingsView() {
             <Upload size={15} /> Import data
           </Button>
           <input ref={importRef} type="file" accept="application/json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) doImport(f); e.target.value = ""; }} />
-          <Button variant="danger" onClick={() => { if (confirm("Reset to demo data? Current work will be replaced.")) resetDemoData(); }}>
-            <RotateCcw size={15} /> Reset demo data
+          <Button variant="danger" onClick={() => { if (confirm("Delete all projects, photographs, designs, catalogues and settings from this browser? This cannot be undone.")) clearAllData(); }}>
+            <RotateCcw size={15} /> Clear all data
           </Button>
           {importMsg && <span className="self-center text-xs text-slate-500">{importMsg}</span>}
         </div>
@@ -246,7 +246,7 @@ export function SettingsView() {
             <Field label="Account ID (Cloudflare / Cloudinary)">
               <input className={inputCls} value={form.accountId} onChange={(e) => setForm({ ...form, accountId: e.target.value })} placeholder="Account ID" />
             </Field>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Priority (fallback order)">
                 <input type="number" min={1} className={inputCls} value={form.priority} onChange={(e) => setForm({ ...form, priority: Number(e.target.value) || 1 })} />
               </Field>

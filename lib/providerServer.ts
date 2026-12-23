@@ -1,7 +1,7 @@
 // SERVER ONLY. Holds provider credentials (from environment variables) and
 // performs outbound calls. Never import this from client components.
 import "server-only";
-import { buildPreservationPrompt } from "./mockEngine";
+import { buildPreservationPrompt } from "./prompt";
 import { ProviderFailure, classifyError, type GenerateRequest, type GenerateResult } from "./providers";
 import type { ProviderType } from "./types";
 

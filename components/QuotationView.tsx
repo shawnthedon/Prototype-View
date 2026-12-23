@@ -66,7 +66,7 @@ export function QuotationView() {
         <Card className="lg:col-span-2">
           <CardHeader title="Approved rates (₦)" subtitle="Operator-managed market / supplier rates" />
           <div className="space-y-3 p-4 sm:p-5">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Paint ₦/L">
                 <input type="number" className={inputCls} value={inputs.paintPricePerLitre} onChange={(e) => set("paintPricePerLitre", Number(e.target.value) || 0)} />
               </Field>
