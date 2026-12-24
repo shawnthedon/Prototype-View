@@ -9,6 +9,7 @@ import { useStore } from "@/lib/store";
 import { uid, type ProviderConfig, type ProviderType } from "@/lib/types";
 import { PROVIDER_CATALOGUE, testProviderConnection } from "@/lib/providers";
 import { Card, CardHeader, Button, Badge, Modal, Field, inputCls, StatusDot, EmptyState } from "./ui";
+import { InstallCard } from "./PWA";
 
 export function SettingsView() {
   const { state, updateProvider, addProvider, deleteProvider, clearDiagnostics, exportAll, importAll, clearAllData } = useStore();
@@ -93,6 +94,7 @@ export function SettingsView() {
 
   return (
     <div className="space-y-4">
+      <InstallCard />
       {/* API Manager */}
       <Card>
         <CardHeader
